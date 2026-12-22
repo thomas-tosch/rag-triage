@@ -1,10 +1,10 @@
 # RAG Triage
 
-RAG Triage compares two saved RAG traces. It exits 1 if any question that passed in the baseline now fails. Python 3.12+ is all you need.
-
-**[Open the interactive demo](https://thomas-tosch.github.io/rag-triage/)** to compare search results and explore six synthetic cases.
+RAG Triage compares two saved RAG traces and fails CI if a previously passing question breaks. It runs on Python 3.12+ with no dependencies.
 
 In the [ferry example](examples/demo.py), **11 of 12 questions pass**, up from eight. CI still fails because the new run can’t answer [“When does the ferry to Elm leave?”](examples/routes.txt)
+
+**[Open the interactive demo](https://thomas-tosch.github.io/rag-triage/#trace)** to see where the timetable went missing and put it back.
 
 | Trace for `en-0` | [Baseline](examples/always.jsonl) | [Candidate](examples/dropped.jsonl) |
 |---|---|---|
@@ -45,8 +45,8 @@ BM25 stays the baseline. The gain was 1.67 percentage points, short of the three
 
 The [study scorer](docs/generation.md#scoring-v20) accepts `Article 91.` for `Article 91`. The trace checker keeps the period and requires citations. The study collected no citations.
 
-[![The model saw Jordan’s six-month deadline after Spain’s 15-day deadline dropped to second place](docs/generation.jpg)](benchmarks/004.md#article-91-or-article-93)
+[![The model saw Jordan’s six-month deadline after Spain’s 15-day deadline dropped to second place](docs/generation.jpg)](https://thomas-tosch.github.io/rag-triage/#generation)
 
-The [retrieval benchmark](benchmarks/001.md) compares four search methods on a different set of 1,204 questions. To use the demo offline, open `demo/index.html` in your browser.
+The [retrieval benchmark](benchmarks/001.md) compares four search methods on a different set of 1,204 questions. [Explore both studies](https://thomas-tosch.github.io/rag-triage/#overview) or open `demo/index.html` offline.
 
 [Reproduce retrieval](docs/reproduction.md) · [Prompt pilot](benchmarks/pilot.md) · [Replay generation](docs/generation.md) · [Contributing](CONTRIBUTING.md) · [License](LICENSE) · [Data and model terms](docs/attribution.md)

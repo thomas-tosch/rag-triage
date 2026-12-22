@@ -1,6 +1,6 @@
 # Replay the single-passage study
 
-For [results](../benchmarks/004.md) without inference, open [the offline demo](../demo/index.html). The following commands build a private report containing the actual prompts, passages and replies.
+Explore the [results](../benchmarks/004.md) in the [interactive demo](https://thomas-tosch.github.io/rag-triage/#generation) or open `demo/index.html` offline and select Generation. The following commands build a private report containing the actual prompts, passages and replies.
 
 Use Windows x64 and CPython 3.12.10. Start with a [matching BGE index](reproduction.md#add-bge-and-hybrid-search) and about 3 GiB of additional disk space. The scripts download both models and the local CPU runtime. The confirmation server alone peaked at 9.14 GiB on a machine with 31.1 GiB RAM.
 

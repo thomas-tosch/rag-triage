@@ -128,6 +128,12 @@ def evaluate(gold, traces, k):
     )
 
 
+def compare(baseline: dict, candidate: dict) -> dict:
+    before = {key for key, label in baseline["cases"].items() if label == "ok"}
+    after = {key for key, label in candidate["cases"].items() if label == "ok"}
+    return dict(regressions=sorted(before - after), fixes=sorted(after - before))
+
+
 def print_summary(result):
     passed = result["overall"]["passed"]
     score = f"{passed['count']}/{passed['total']} passed"
@@ -177,10 +183,7 @@ def main():
             traces, result["sha256"]["baseline"] = load_with_hash(args.baseline, TRACE)
             baseline = evaluate(gold, traces, args.k)
             result["baseline"] = baseline
-            before = {key for key, label in baseline["cases"].items() if label == "ok"}
-            after = {key for key, label in result["cases"].items() if label == "ok"}
-            result["regressions"] = sorted(before - after)
-            result["fixes"] = sorted(after - before)
+            result.update(compare(baseline, result))
         if args.summary:
             print_summary(result)
         else:

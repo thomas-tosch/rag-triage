@@ -10,6 +10,26 @@ if __name__ == "__main__":
 
 from benchmark.dataset import check_report_folder, read
 from benchmark.scoring import score_answer
+from rag_triage import GOLD, TRACE, compare, evaluate, load
+
+
+def ferry_trace() -> dict:
+    root = Path("examples")
+    gold = load(root / "gold.jsonl", GOLD)
+    runs = {}
+    reports = {}
+    for name in ("always", "dropped", "guarded"):
+        traces = load(root / f"{name}.jsonl", TRACE)
+        report = reports[name] = evaluate(gold, traces, k=3)
+        runs[name] = dict(
+            trace=traces["en-0"],
+            label=report["cases"]["en-0"],
+            passed=report["overall"]["passed"],
+            hits=report["overall"]["hit_at_k"],
+        )
+    for name in ("dropped", "guarded"):
+        runs[name].update(compare(reports["always"], reports[name]))
+    return dict(question=gold["en-0"]["question"], **runs)
 
 
 def example(number, title, question, *, reference, source, other, bm25, hybrid, note):
@@ -36,14 +56,14 @@ def fixtures():
     return [
         example(
             1,
-            "Last ferry",
-            "When does the last ferry leave Elm?",
+            "Last train",
+            "When does the last train leave Elm?",
             reference="22:15",
-            source="The last sailing from Elm leaves at 22:15. Boarding closes five minutes earlier.",
-            other="The first ferry from Elm departs at 06:40. Weekend tickets are available on board.",
+            source="The last train from Elm leaves at 22:15. Boarding closes five minutes earlier.",
+            other="The first train from Elm departs at 06:40. Weekend tickets are available on board.",
             bm25=(1, "22:15"),
             hybrid=(3, "06:40"),
-            note="06:40 is the first sailing. The question asks for the last.",
+            note="06:40 is the first train. The question asks for the last.",
         ),
         example(
             2,
@@ -121,6 +141,8 @@ def build(local=None):
         local=bool(local),
         cases=cases,
     )
+    if not local:
+        data["ferry"] = ferry_trace()
     template = Path("scripts/viewer.html").read_text(encoding="utf-8")
     helpers = Path("scripts/comparison.js").read_text(encoding="utf-8")
     template = template.replace("/* comparison.js */", helpers)

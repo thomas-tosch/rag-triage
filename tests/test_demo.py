@@ -7,10 +7,20 @@ from unittest.mock import patch
 
 from benchmark.analyze import clear_references, review
 from benchmark.scoring import score_answer
-from scripts.build_demo import build, fixtures
+from scripts.build_demo import build, ferry_trace, fixtures
 
 
 class DemoTests(unittest.TestCase):
+    def test_ferry_repair_keeps_retrieval_and_fixes_intact(self):
+        demo = ferry_trace()
+        before, after = demo["dropped"], demo["guarded"]
+        self.assertEqual(before["regressions"], ["en-0"])
+        self.assertEqual(before["label"], "context_drop")
+        self.assertEqual(before["trace"]["retrieved"], after["trace"]["retrieved"])
+        self.assertEqual(before["fixes"], after["fixes"])
+        self.assertEqual(after["trace"], demo["always"]["trace"])
+        self.assertEqual(after["regressions"], [])
+
     def test_examples_are_scored_by_v2(self):
         cases = fixtures()
         observed = {}

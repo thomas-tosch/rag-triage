@@ -9,7 +9,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'"
     />
-    <title>RAG Triage · Retrieval and answer studies</title>
+    <title>RAG Triage · Trace comparison and search studies</title>
     <style>
       :root {
         --paper: #fff;
@@ -169,6 +169,53 @@
       }
       .loss {
         color: var(--accent);
+      }
+      .trace {
+        display: grid;
+        grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
+        gap: 20px 5%;
+        border-top: 1px solid var(--ink);
+        padding: 18px 0 24px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .trace section {
+        margin: 0;
+        min-width: 0;
+      }
+      .trace td:not(:first-child) {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 0.94em;
+      }
+      .trace td:last-child {
+        font-weight: 600;
+      }
+      .trace p {
+        margin-top: 14px;
+      }
+      .trace button {
+        margin-top: 16px;
+        padding: 9px 16px;
+        border: 1px solid var(--ink);
+        border-radius: 4px;
+        background: var(--ink);
+        color: white;
+        font-weight: 600;
+      }
+      .trace button:hover {
+        background: var(--dim);
+      }
+      .trace-summary {
+        border-left: 1px solid var(--rule);
+        padding-left: 9%;
+      }
+      .trace-summary strong {
+        display: block;
+        margin: 10px 0 2px;
+        font-size: 23px;
+        letter-spacing: -0.03em;
+      }
+      .trace-summary code {
+        font-size: 14px;
       }
       .comparison {
         border-top: 1px solid var(--ink);
@@ -604,6 +651,22 @@
         }
       }
       @media (max-width: 820px) {
+        .trace {
+          grid-template-columns: 1fr;
+          padding: 14px 0 18px;
+          gap: 16px;
+        }
+        .trace-summary {
+          border: 0;
+          padding: 0;
+        }
+        .trace-summary strong {
+          font-size: 19px;
+          margin-top: 5px;
+        }
+        .trace p {
+          margin-top: 8px;
+        }
         nav {
           flex-wrap: wrap;
           padding-top: 14px;
@@ -919,7 +982,7 @@
         >
         <div>
           <a href="#overview">Overview</a><a href="#retrieval">Retrieval</a
-          ><a href="#generation">Generation</a><a href="#cases">Case explorer</a>
+          ><a href="#generation">Generation</a><a href="#cases">Cases</a>
         </div>
         <span id="mode"></span>
       </nav>
@@ -1109,6 +1172,66 @@
           add(note, "a", "Lost match · Spain’s 15 days vs. Jordan’s six months", "jump").href =
             "#generation";
         }
+      }
+      function trace() {
+        const { question, always, dropped, guarded } = d.ferry;
+        intro(question, "The ferry to Elm leaves at 08:15. Compare the same question across two saved runs.");
+        const layout = add(main, "div", "", "trace"),
+          detail = add(layout, "section"),
+          summary = add(layout, "section", "", "trace-summary"),
+          status = add(summary, "div"),
+          toggle = add(summary, "button");
+        status.setAttribute("role", "status");
+        let restored = false;
+        function render() {
+          const run = restored ? guarded : dropped,
+            failed = run.regressions.length > 0,
+            color = failed ? "loss" : "gain",
+            count = (metric) => metric.count + "/" + metric.total;
+          detail.replaceChildren();
+          add(detail, "h2", "Trace · " + run.trace.id);
+          const rows = [
+            ["Retrieved", (t) => t.retrieved.join(", ")],
+            ["In prompt", (t) => t.context.join(", ") || "None"],
+            ["Answer", (t) => t.answer ?? "Abstained"],
+            ["Citation", (t) => t.citations.join(", ") || "None"],
+          ].map(([label, value]) => [label, value(always.trace), value(run.trace)]);
+          table(detail, ["Step", "Baseline", "Candidate"], rows);
+          for (const cell of detail.querySelectorAll("tbody td:last-child")) {
+            if (cell.textContent !== cell.previousElementSibling.textContent)
+              cell.className = color;
+          }
+          add(detail, "p", restored
+            ? "The prompt now includes the timetable (en-a). The answer and citation match the baseline."
+            : "Search still ranks the timetable (en-a) first. It disappears when the prompt is built, so the candidate abstains.");
+          status.replaceChildren();
+          add(status, "h2", failed ? "CI failed · Exit 1" : "CI passed · Exit 0", color);
+          add(status, "strong", count(always.passed) + " → " + count(run.passed) + " passed");
+          add(status, "div", run.fixes.length + " fixes · " + run.regressions.length +
+            (run.regressions.length === 1 ? " regression" : " regressions"));
+          add(status, "div", "Hit@3: " + count(always.hits) + " → " + count(run.hits), "muted");
+          const reason = add(status, "p");
+          if (failed) {
+            add(reason, "code", run.label, color);
+            reason.append(" fails the build because this question passed before.");
+          } else {
+            reason.textContent = "Every previously passing question still passes.";
+          }
+          toggle.textContent = restored ? "Show the failure again" : "Restore the timetable";
+        }
+        toggle.onclick = () => {
+          restored = !restored;
+          render();
+        };
+        render();
+        const note = add(main, "section");
+        add(note, "h2", "Where did the four fixes come from?");
+        add(note, "p", "The timetable lists Elm and Oak. Asked about Pine in four languages, the baseline guessed a time. The candidate abstains in all four.");
+        const links = add(note, "p");
+        add(links, "a", "View CLI commands on GitHub").href =
+          "https://github.com/thomas-tosch/rag-triage#try-it";
+        links.append(" · ");
+        add(links, "a", "Explore the search studies").href = "#overview";
       }
       function overview() {
         intro(
@@ -1551,20 +1674,28 @@
         add($("footer"), "a", " CC BY-SA 4.0").href =
           "https://creativecommons.org/licenses/by-sa/4.0/";
       }
+      const views = { overview, retrieval, generation, cases: explorer };
+      if (!d.local) {
+        views.trace = trace;
+        const nav = document.querySelector("nav div");
+        const link = add(nav, "a", "Trace");
+        link.href = "#trace";
+        nav.prepend(link);
+      }
       function route() {
-        let views = { overview, retrieval, generation, cases: explorer },
-          key = location.hash.slice(1);
-        if (!Object.hasOwn(views, key)) key = d.local ? "cases" : "overview";
+        let key = location.hash.slice(1);
+        if (!Object.hasOwn(views, key)) key = d.local ? "cases" : "trace";
+        const synthetic = key === "cases" || key === "trace";
         for (let a of document.querySelectorAll("nav a"))
           a.setAttribute("aria-current", String(a.hash === "#" + key));
         $("mode").textContent = d.local
           ? "Private replay"
-          : key === "cases"
+          : synthetic
             ? "Synthetic examples"
             : "SQuAD 2.0 · English";
         if (!d.local)
           $("footer").textContent =
-            key === "cases"
+            synthetic
               ? "These transit examples are excluded from the benchmark scores."
               : studyFooter;
         main.replaceChildren();
