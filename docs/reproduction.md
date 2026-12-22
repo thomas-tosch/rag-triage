@@ -1,10 +1,10 @@
-# Reproduce study 001 · Source retrieval
+# Reproduce the retrieval benchmark
 
-Run from the checkout root. The [published run](../benchmarks/001.md) used CPython 3.12.10 on Windows x64. Budget about 1 GB for the full setup. Preparation downloads missing files and verifies their hashes. Search and audit run offline.
+The [original run](../benchmarks/001.md) used CPython 3.12.10 on Windows x64. Allow about 1 GB for the full setup. Run from the checkout root. Preparation downloads missing files and verifies their hashes. Search and audit run offline.
 
 ## Token overlap and BM25
 
-The sparse run uses the standard library. Choose unused directories under `runs/` or outside the checkout. Reports embed source passages. The CLI checks the prepared inputs before creating a directory, so after a missing-input error you can run `prepare` and retry the same path. The smoke split has 32 training questions. The evaluation split has 1,204 dev questions.
+The sparse run uses the standard library. Choose fresh paths under `runs/` or outside the checkout. The reports contain source passages. Smoke uses 32 training questions and evaluation uses 1,204 dev questions.
 
 ~~~powershell
 python -m venv .venv
@@ -16,13 +16,13 @@ $python = ".\.venv\Scripts\python.exe"
 & $python scripts/check_replay.py runs/sparse
 ~~~
 
-- `--max-loss 0` exits 1 if BM25 scores below token overlap on Hit@5 **in this run**.
-- `audit` checks inputs, ranking hashes and IDs, query alignment, timings and scores. It rescans the corpus for the first 32 questions to verify sparse results.
-- `check_replay.py` compares the inputs, split, sample size and sparse ranking hashes with [study 001](../benchmarks/001.json).
+`--max-loss 0` exits 1 if BM25 trails token overlap on Hit@5 in this run.
+
+`audit` checks inputs, ranking hashes and IDs, query alignment, timings and scores. It rescans the corpus for the first 32 questions. `check_replay.py` compares inputs, split, sample size and sparse ranking hashes with [study 001](../benchmarks/001.json).
 
 ## Add BGE and hybrid search
 
-Use the same PowerShell session and interpreter. The [Windows lock](../requirements-dense.lock) pins package versions. The first dense preparation downloads the 134 MB encoder. Avoid concurrent builds of the shared index.
+Continue in the same PowerShell session. The [Windows lock](../requirements-dense.lock) pins package versions. The encoder download is 134 MB. Only one process should build the shared index at a time.
 
 ~~~powershell
 & $python -m pip install --only-binary=:all: -r requirements-dense.lock
@@ -32,9 +32,9 @@ Use the same PowerShell session and interpreter. The [Windows lock](../requireme
 & $python -m benchmark report runs/full --split evaluation --dense
 ~~~
 
-Open `runs/full/report.html` locally. Each method writes `manifest.json`, `rankings.json` (up to 100 IDs per question) and `latency_ns.json`. The run writes `summary.json` and the report. To regenerate those two files, repeat just the final command.
+Open `runs/full/report.html`. The last command rebuilds that file and `summary.json` from each method’s `manifest.json`, `rankings.json` (up to 100 IDs per question) and `latency_ns.json`.
 
-Match `--split` and `--dense` to the original run. Dense audit recomputes fusion from the saved rankings. It does not independently verify the encoder. Check ranking hashes before comparing timings. CPU kernels can change near ties.
+Match `--split` and `--dense` to the saved run. Dense audit recomputes fusion from stored rankings. It cannot verify the encoder independently. Check the ranking hashes before comparing timings, since CPU kernels can change near ties.
 
 ## Corpus and sampling
 
@@ -72,22 +72,6 @@ Build time covers tokenization and indexing, excluding model startup and seriali
 
 After three warm-up queries, timing covers encoding through the top 100, including both searches for fusion. Percentiles use nearest ranks. Throughput divides query count by summed search time, excluding scoring, validation and file I/O. The single CPU pass had no controls for power, cache state or background load.
 
-## Verifying the original run
+## Comparing an existing run
 
-The first sparse rankings predate the final CLI, so the recorded code hashes differ. During replay, omitting the final newline from the JSON serializer changed the corpus checksum. Restoring it reproduced all three input hashes and both sparse rankings.
-
-<details>
-<summary>Commands for the recorded paths</summary>
-
-These commands use the original directory names. Choose unused paths for the two new runs. The last command requires the saved dense run in `runs/001`.
-
-~~~powershell
-python -m benchmark prepare
-python -m benchmark run runs/smoke
-python -m benchmark run runs/sparse --split evaluation --max-loss 0
-python -m benchmark audit runs/sparse --split evaluation
-python scripts/check_replay.py runs/sparse
-python -m benchmark audit runs/001 --split evaluation --dense
-~~~
-
-</details>
+For the original dense run, use `python -m benchmark audit runs/001 --split evaluation --dense`. The first sparse results predate the final CLI, so code hashes differ. A missing final newline in the JSON serializer broke the corpus checksum during replay. Restoring it reproduced all three input hashes and both sparse rankings.

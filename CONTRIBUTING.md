@@ -1,6 +1,6 @@
 # Contributing
 
-The [trace checker](README.md#try-it) runs with Python 3.12+ and the standard library. For development, create a virtual environment with `python -m venv .venv`. Activate it with `.\.venv\Scripts\Activate.ps1` on Windows or `source .venv/bin/activate` on POSIX. Use Node 20+ for viewer tests.
+The [trace checker](README.md#try-it) needs only Python 3.12+. To work on the project, create a virtual environment with `python -m venv .venv` and activate it with `.\.venv\Scripts\Activate.ps1` on Windows or `source .venv/bin/activate` on POSIX. The viewer tests need Node 20+.
 
 ~~~sh
 python -m pip install -r requirements-dev.txt
@@ -9,7 +9,7 @@ python -m pip install -e . --no-build-isolation
 
 ## Checks
 
-Run from the checkout root with a clean `dist/`. The wheel check expects exactly one wheel and tests both installed commands outside the checkout.
+Run from the checkout root with an empty `dist/`. The last step installs the wheel in a temporary environment and runs both commands outside the checkout.
 
 ~~~sh
 python examples/demo.py
@@ -23,11 +23,11 @@ python -m build --no-isolation
 python scripts/check_wheel.py
 ~~~
 
-Edit [the viewer](scripts/viewer.html) and [comparison helpers](scripts/comparison.js), then rebuild [the demo](demo/index.html). Review the generated diff. The dense cache checks [the adapter](benchmark/dense.py) byte for byte. Even formatting changes invalidate it.
+Edit [viewer.html](scripts/viewer.html) or [comparison.js](scripts/comparison.js), then rebuild [the demo](demo/index.html). The dense cache pins [dense.py](benchmark/dense.py) byte for byte. Even formatting changes invalidate it.
 
-Keep model and dataset adapters outside the offline evaluator. For a scoring change, include a synthetic case showing the old and new labels, the denominator and what happens when it is zero.
+Keep the evaluator dependency-free and use synthetic traces in CI. For scoring changes, show the old and new labels and test what happens when the denominator is zero.
 
-For a new study, commit the protocol and manifest digest before inference. All previous samples are observed, including the 50 development and 300 confirmation articles. Use fresh source groups for confirmation. See the [original protocols](experiments/protocols.md) and [redistribution terms](docs/attribution.md).
+All existing splits have been inspected. For a new confirmation run, reserve fresh articles and commit the [protocol](experiments/protocols.md) and manifest digest before inference.
 
 ## Troubleshooting
 
@@ -42,6 +42,4 @@ For a new study, commit the protocol and manifest digest before inference. All p
 | Windows wheel check fails under a path containing `#!` or braces | Set `TEMP` and `TMP` to an existing plain directory for that shell, then retry `python scripts/check_wheel.py`. |
 | Unexpected regression | Look up the case ID and compare the delivered text, corpus version and baseline trace. |
 
-## Distribution
-
-Install the wheel in a clean environment and check both commands with `scripts/check_wheel.py`. Inspect the source archive for traces, downloaded text, weights and private reviews. Rebuild the demo from the extracted archive and compare its SHA-256 with the checkout. The manual Pages workflow publishes only `demo/index.html`. Local HTML reports embed every record, even when filtered.
+Before distributing a build, check the [data and model terms](docs/attribution.md), inspect the source archive for private inputs and confirm the extracted demo rebuilds to the same SHA-256. Pages serves only `demo/index.html`. Local reports embed every row, even when filtered.

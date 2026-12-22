@@ -1,8 +1,8 @@
-# Replay study 004 · Single-passage QA
+# Replay the single-passage study
 
-To inspect the [published results](../benchmarks/004.md) without running inference, open [the offline demo](../demo/index.html). The commands below rebuild the **private** report with the actual prompts, passages and model replies.
+For [results](../benchmarks/004.md) without inference, open [the offline demo](../demo/index.html). The following commands build a private report containing the actual prompts, passages and replies.
 
-Use Windows x64, CPython 3.12.10 and about 3 GiB of additional disk space. The confirmation server alone peaked at 9.14 GiB on a machine with 31.1 GiB RAM. Leave room for the client and OS. First [build the BGE index](reproduction.md#add-bge-and-hybrid-search) or reuse a matching one. Run from the checkout root. The preparation scripts download both models and the runtime. Inference uses a local CPU server.
+Use Windows x64 and CPython 3.12.10. Start with a [matching BGE index](reproduction.md#add-bge-and-hybrid-search) and about 3 GiB of additional disk space. The scripts download both models and the local CPU runtime. The confirmation server alone peaked at 9.14 GiB on a machine with 31.1 GiB RAM.
 
 ~~~powershell
 .\scripts\prepare-pilot.ps1
@@ -17,20 +17,19 @@ $py = ".\.venv\Scripts\python.exe"
 & $py scripts/build_demo.py --local runs/replay004
 ~~~
 
-Open `runs/replay004/report.html`. In **Case explorer**, search for `572ab654be1ee31400cb81c6` and expand **Exact input** on each side to inspect the first lost match.
+Open `runs/replay004/report.html`. In **Case explorer**, search for `572ab654be1ee31400cb81c6`. Expand **Exact input** on each side to see why only one prompt includes the Spanish deadline.
 
-- **New run.** Give `freeze` a new folder. The analyzer needs the `large` stage even though the primary comparison uses only Qwen3 0.6B.
-- **Interrupted run.** Repeat the interrupted inference stage in the same folder. The [runner](../benchmark/generate.py) reuses checkpoints with identical rendered prompts and model settings. Changed plans require a fresh folder.
-- **Index mismatch.** Confirmation checks the SHA-256 of `data/bge/index.npy`. Hardware or library changes can alter floating-point bytes. Preserve the pin and treat a different build as a separate replication.
-- **Manual review.** Edit a private copy of `blind.json`. Analysis refuses to overwrite a changed template or key. Keep all run files private and follow the [review rubric](#reviewing-answers).
+`freeze` needs a fresh folder. To resume an interrupted stage, repeat its command in the same folder. The runner reuses checkpoints only when the rendered prompt and model settings match. A changed plan requires a new run. Analysis needs the `large` stage even though confirmation uses Qwen3 0.6B.
 
-## What varies
+If the SHA-256 of `data/bge/index.npy` differs, keep the original pin. Hardware and library changes can alter floating-point bytes. Treat that build as a separate replication.
+
+## What the model saw
 
 The [sampler](../benchmark/study.py) selected one positive question per article from the 442 SQuAD train articles, excluding smoke titles and checking source offsets. Development used 50 articles and confirmation used 300 others. Earlier retrieval work indexed those paragraphs as distractors. Near duplicates and pretraining exposure remain possible. All question sets have now been inspected.
 
-The [protocol](../experiments/protocols.md#study-004) and sample hashes were fixed locally before inference. The original local Git import included the protocol and outcomes together. Git cannot independently establish their timing. The [twelve reference assessments](../experiments/004-review.md) affect only the exploratory subset.
+The [protocol](../experiments/protocols.md#study-004) and sample hashes were fixed locally before inference. They entered Git alongside the results, so Git cannot establish their timing.
 
-The [prompt](../benchmark/pilot.py) contains the instruction, passage and question in one user message, followed by an assistant prefix with an empty thinking block. The renderer never receives the answer aliases.
+Each [prompt](../benchmark/pilot.py) puts the instruction, passage and question in one user message. The assistant prefix includes an empty thinking block. The renderer never receives the aliases.
 
 | Condition | Passage shown to Qwen3 | Confirmation questions |
 |---|---|---:|
@@ -40,7 +39,7 @@ The [prompt](../benchmark/pilot.py) contains the instruction, passage and questi
 | Mixed | Reference, blank line, then the highest-ranked different BM25 result | First 50 |
 | Notice | Synthetic weather notice | First 50 |
 
-Only the empty condition guarantees that the prompt contains no passage evidence. A missed source does not establish that the retrieved text lacks an answer.
+Only the empty condition rules out passage evidence. Another paragraph may answer the question even when retrieval misses the annotated source.
 
 ## Scoring v2.0
 
@@ -57,7 +56,7 @@ Only the empty condition guarantees that the prompt contains no passage evidence
 
 A zero denominator gives `null`. Token F1 takes the best alias score, twice the multiset token overlap divided by the combined token counts. Numeric tokens retain signs, decimal and date separators and percent marks. Refusals score zero. The mean includes every question. Contradictions can still score well on shared words.
 
-On empty input, refusal rate and coverage are proxies for abstention and unsupported attempts. A refusal in unexpected wording can count as an attempt. Estimate false refusal only among independently reviewed sufficient cases, using those cases as the denominator. The study collected no citations.
+On empty input, an unfamiliar refusal can count as an unsupported attempt. For a false-refusal rate, count only independently reviewed cases with sufficient evidence in the denominator. The study collected no citations.
 
 The primary effect averages paired exact-match differences (hybrid minus BM25). The 95% interval uses 10,000 article-pair bootstrap draws, seed 17, and nearest-rank 2.5% and 97.5% endpoints. The exact two-sided McNemar test doubles the lower binomial tail for the smaller discordant count, capped at one. It assumes independent articles and exchangeable directions under the null. With no discordance the p-value is undefined. Other comparisons are descriptive.
 
@@ -73,9 +72,9 @@ Request time covers tokenization and completion. It excludes retrieval, startup,
 
 ## Reviewing answers
 
-Give each reviewer a private copy of `blind.json`. Analysis creates the template and answer key once, reuses unchanged files and stops if either has changed. If you edited the template, move your work to a separate private file before rerunning analysis. Withhold `review-key.json`, methods, scores and answer aliases.
+Give each reviewer a private copy of `blind.json`. Withhold the key, methods, scores and aliases. Analysis creates the template and `review-key.json` once and stops if either changes. Save annotations separately.
 
-The batch pairs the original paragraph and empty context for the first 12 confirmation questions. Its 24 rows are ordered by opaque key. Use it to test the rubric. Estimating error rates across the study requires a representative sample.
+The batch pairs the original passage and empty context for the first 12 confirmation questions. Its 24 rows, sorted by opaque key, test the rubric. A study-wide rate needs a representative sample.
 
 | When | Fields | Decision |
 |---|---|---|
@@ -89,35 +88,13 @@ A pure refusal is an error when the passage suffices and appropriate when it cle
 
 Record reviewer role, rubric version, date and adjudication separately. Have two reviewers score independently, use a third to resolve disagreements, and report agreement by class before claiming calibration.
 
-The [preliminary assessments](../experiments/004-review.md) were made by an AI assistant. Independent human review is pending. In particular, 37 of 300 empty-context replies fell outside the refusal patterns. A reviewer needs to distinguish an actual claim from an unrecognized refusal such as “Absent.”
+An AI assistant made the [preliminary assessments](../experiments/004-review.md). Independent human review is pending.
 
 ## Verifying saved checkpoints
 
 Reanalysis reused all 825 confirmation requests. The rankings for all 300 questions, the summary, cases, three score files and review key matched the originals. A second analysis left both review files untouched.
 
-<details>
-<summary>Original Windows commands with a fresh run directory</summary>
-
-Use these paths only if `runs/004` does not already exist. For a new run, the commands at the top of this page use `runs/replay004`.
-
-~~~powershell
-.\scripts\prepare-pilot.ps1
-.\scripts\prepare-large.ps1
-foreach ($stage in 'freeze','smoke','development','confirmation','large') {
-    .\.venv\Scripts\python.exe -m benchmark.generate runs/004 $stage
-    if ($LASTEXITCODE) {throw 'study stage failed'}
-}
-.\.venv\Scripts\python.exe -m benchmark.analyze runs/004
-python scripts/build_demo.py --local runs/004
-python scripts/build_demo.py
-~~~
-
-</details>
-
-<details>
-<summary>Compare the saved run with a fresh analysis, without inference</summary>
-
-This example assumes the recorded checkpoints are in `runs/004` and the destination is new.
+To check an existing `runs/004` directory without inference, copy the saved inputs to a fresh destination and compare the files below. Substitute `runs/replay004` for `runs/004` if you ran the commands above.
 
 ~~~powershell
 $dst = "runs/004-review-replay"
@@ -132,5 +109,3 @@ python scripts/build_demo.py
 node --test tests/viewer.test.js
 python -m unittest discover -s tests
 ~~~
-
-</details>
