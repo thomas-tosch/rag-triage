@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+<title id="title">RAG Triage</title><desc id="desc">Of 30 questions where hybrid alone ranked the source first, eight answers matched. Supplying the annotated passage for every question gave 68 matches out of 300.</desc>
+<rect width="1280" height="640" fill="#10232f"/>
+<g font-family="Segoe UI, sans-serif" fill="#fff">
+<path d="M75 64h18l18 18h17M75 100h18l18-18M75 82h12" stroke="#62dcc2" stroke-width="6" fill="none"/><circle cx="128" cy="82" r="6" fill="white"/>
+<text x="155" y="98" font-weight="700" font-size="46">RAG Triage</text>
+<text fill="#9abac9" font-size="22" x="1200" y="94" text-anchor="end" letter-spacing="3">RETRIEVAL / GENERATION</text>
+<path d="M76 145H1200M76 526H1200" stroke="#385362" stroke-width="2"/>
+<text x="76" y="241" font-size="64" font-weight="700" letter-spacing="-2">What changed after retrieval?</text>
+<text x="78" y="397" font-size="112" font-weight="700">30</text>
+<text x="78" y="452" font-size="28">New sources at rank one</text>
+<path d="M435 354H536L640 319H763" stroke="#60dec2" stroke-width="14" fill="none"/>
+<path d="M435 387H536L640 440H763" stroke="#ebaa85" stroke-width="36" fill="none"/>
+<text x="804" y="341" font-size="70" font-weight="700" fill="#60dec2">8</text>
+<text x="804" y="464" font-size="70" font-weight="700" fill="#efb393">22</text>
+<text x="923" y="333" font-size="30">Exact matches</text>
+<text x="923" y="454" font-size="30">No exact match</text>
+<text x="77" y="574" font-size="25" fill="#fff">8/30 matched (26.7%). Supplying the source on every question gave 68/300 (22.7%).</text>
+<text x="77" y="614" font-size="21" fill="#cedfe6">BM25 → Hybrid RRF    ·    SQuAD 2.0    ·    Qwen3 0.6B    ·    One passage</text>
+</g></svg>

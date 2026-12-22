@@ -1,0 +1,9 @@
+include README.md LICENSE CONTRIBUTING.md SECURITY.md
+include requirements-dense.lock requirements-dev.txt
+recursive-include examples *.py *.jsonl *.txt
+recursive-include tests *.py *.js
+recursive-include benchmarks *.json *.md *.csv
+recursive-include experiments *.md
+recursive-include docs *.md *.jpg *.svg
+recursive-include scripts *.js *.py *.html *.ps1
+include demo/index.html

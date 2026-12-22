@@ -1,0 +1,12 @@
+{"id": "en-0", "retrieved": ["en-a", "en-b"], "context": ["en-a"], "answer": "08:15", "citations": ["en-a"]}
+{"id": "en-1", "retrieved": ["en-b", "en-a"], "context": ["en-b"], "answer": "09:30", "citations": ["en-b"]}
+{"id": "en-2", "retrieved": ["en-a", "en-b"], "context": ["en-a"], "answer": "08:15", "citations": ["en-a"]}
+{"id": "fr-0", "retrieved": ["fr-a", "fr-b"], "context": ["fr-a"], "answer": "08:15", "citations": ["fr-a"]}
+{"id": "fr-1", "retrieved": ["fr-b", "fr-a"], "context": ["fr-b"], "answer": "09:30", "citations": ["fr-b"]}
+{"id": "fr-2", "retrieved": ["fr-a", "fr-b"], "context": ["fr-a"], "answer": "08:15", "citations": ["fr-a"]}
+{"id": "de-0", "retrieved": ["de-a", "de-b"], "context": ["de-a"], "answer": "08:15", "citations": ["de-a"]}
+{"id": "de-1", "retrieved": ["de-b", "de-a"], "context": ["de-b"], "answer": "09:30", "citations": ["de-b"]}
+{"id": "de-2", "retrieved": ["de-a", "de-b"], "context": ["de-a"], "answer": "08:15", "citations": ["de-a"]}
+{"id": "es-0", "retrieved": ["es-a", "es-b"], "context": ["es-a"], "answer": "08:15", "citations": ["es-a"]}
+{"id": "es-1", "retrieved": ["es-b", "es-a"], "context": ["es-b"], "answer": "09:30", "citations": ["es-b"]}
+{"id": "es-2", "retrieved": ["es-a", "es-b"], "context": ["es-a"], "answer": "08:15", "citations": ["es-a"]}

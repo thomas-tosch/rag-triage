@@ -1,0 +1,1578 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="darkreader-lock" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'"
+    />
+    <title>RAG Triage · Retrieval and answer studies</title>
+    <style>
+      :root {
+        --paper: #fff;
+        --ink: #152732;
+        --dim: #526371;
+        --rule: #dce2e6;
+        --wash: #f3f6f8;
+        --accent: #b33d19;
+        --teal: #086956;
+        --serif: Georgia, "Times New Roman", serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font:
+          15px/1.5 "Segoe UI",
+          system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      nav,
+      main,
+      footer {
+        width: min(1060px, 91%);
+        margin: auto;
+      }
+      header {
+        border-bottom: 1px solid var(--rule);
+      }
+      nav,
+      nav div,
+      .brand,
+      form {
+        display: flex;
+        align-items: center;
+      }
+      nav {
+        gap: 54px;
+      }
+      .brand {
+        font: 700 23px/1.2 var(--serif);
+        letter-spacing: -0.8px;
+        gap: 10px;
+        white-space: nowrap;
+      }
+      nav div {
+        gap: 28px;
+      }
+      nav a {
+        font-size: 15px;
+        text-decoration: none;
+        padding: 17px 0 14px;
+        border-bottom: 3px solid transparent;
+        color: var(--dim);
+        font-weight: 500;
+      }
+      nav a[aria-current="true"] {
+        border-color: var(--accent);
+        color: var(--ink);
+        font-weight: 650;
+      }
+      nav span {
+        margin-left: auto;
+        color: var(--dim);
+        font-size: 13px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      main {
+        min-height: 77vh;
+        padding: 26px 0;
+      }
+      h1 {
+        font-size: clamp(24px, 2.4vw, 32px);
+        line-height: 1.2;
+        font-weight: 650;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.025em;
+        font-weight: 650;
+        line-height: 1.32;
+      }
+      h3 {
+        font-size: 15px;
+        font-weight: 650;
+      }
+      p {
+        color: #354754;
+        max-width: 84ch;
+        line-height: 1.56;
+      }
+      .lede {
+        text-wrap: pretty;
+        margin: 5px 0 18px;
+        font-size: 15px;
+        max-width: 90ch;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 4px;
+        text-decoration-color: #9c9f96;
+      }
+      a:hover,
+      summary:hover {
+        color: var(--accent);
+        text-decoration-color: currentColor;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        min-width: 0;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid #1665ab;
+        outline-offset: 3px;
+      }
+      section > p {
+        margin-top: 5px;
+      }
+      section {
+        margin-top: 21px;
+      }
+      small,
+      footer,
+      .muted,
+      .mono,
+      .id,
+      figcaption {
+        color: var(--dim);
+        font-size: 13px;
+      }
+      footer {
+        padding: 18px 0 30px;
+        border-top: 1px solid var(--rule);
+      }
+      .gain {
+        color: var(--teal);
+      }
+      .loss {
+        color: var(--accent);
+      }
+      .comparison {
+        border-top: 1px solid var(--ink);
+        border-bottom: 1px solid var(--rule);
+        padding: 16px 0;
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 5%;
+        align-items: start;
+      }
+      figure {
+        min-width: 0;
+      }
+      .cutoffs {
+        margin-top: 10px;
+      }
+      .cutoffs button {
+        display: grid;
+        width: 100%;
+        align-items: center;
+        grid-template-columns: 21px 65px 1fr 54px;
+        min-height: 44px;
+        padding: 0 12px;
+        background: transparent;
+        border: 0;
+        text-align: left;
+        font-size: 14px;
+      }
+      .cutoffs button::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border: 1px solid #778794;
+        border-radius: 50%;
+      }
+      .cutoffs button[aria-pressed="true"]::before {
+        background: var(--ink);
+        border-color: var(--ink);
+        box-shadow: inset 0 0 0 2px var(--paper);
+      }
+      .cutoffs button:hover {
+        background: var(--wash);
+      }
+      .cutoffs button[aria-pressed="true"] {
+        background: #edf2f5;
+        font-weight: 650;
+      }
+      .cutoffs button strong {
+        text-align: right;
+        font-size: 16px;
+      }
+      .track {
+        height: 100%;
+        position: relative;
+      }
+      .track:before,
+      .track i {
+        position: absolute;
+        left: var(--zero);
+        content: "";
+      }
+      .track:before {
+        top: 0;
+        bottom: 0;
+        border-left: 1px solid #87939b;
+      }
+      .track i {
+        height: 12px;
+        top: calc(50% - 6px);
+        background: currentColor;
+      }
+      .track .loss {
+        transform: translateX(-100%);
+      }
+      .ranking {
+        margin-top: 10px;
+      }
+      .ranking th,
+      .ranking td {
+        padding: 8px 0 8px 10px;
+      }
+      .ranking td:last-child {
+        font-weight: 650;
+      }
+      .panel {
+        padding-top: 18px;
+        border-top: 1px solid var(--ink);
+      }
+      .panel h2 {
+        margin-bottom: 5px;
+      }
+      .note {
+        margin: 10px 0 0;
+        max-width: none;
+        font-size: 14px;
+        color: #444d49;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+      .scroll {
+        overflow: auto;
+        margin-top: 8px;
+      }
+      th,
+      td {
+        text-align: right;
+        border-bottom: 1px solid var(--rule);
+        padding: 10px;
+        white-space: nowrap;
+      }
+      th {
+        font-size: 13px;
+        color: var(--dim);
+        font-weight: 600;
+      }
+      th:first-child,
+      td:first-child {
+        padding-left: 0;
+        text-align: left;
+      }
+      th:last-child,
+      td:last-child {
+        padding-right: 0;
+      }
+      td:first-child {
+        font-weight: 600;
+      }
+      tbody tr:hover {
+        background: var(--wash);
+      }
+      .paired td {
+        padding-block: 10px;
+      }
+      .paired td small {
+        display: block;
+        font-weight: 400;
+      }
+      .paired td a {
+        text-decoration-thickness: 1px;
+      }
+      .paired td:nth-child(4),
+      .paired td:nth-child(5) {
+        font-weight: 650;
+      }
+      .paired td:nth-child(4) {
+        color: var(--teal);
+      }
+      .paired td:nth-child(5) {
+        color: var(--accent);
+      }
+      .prompt td:first-child {
+        text-transform: capitalize;
+      }
+      .method {
+        max-width: none;
+        font-size: 14px;
+        margin-top: 10px;
+        color: var(--dim);
+      }
+      .case-notes,
+      .benchmarks {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        column-gap: 4%;
+      }
+      .case-notes section,
+      .benchmarks section:first-child {
+        margin-top: 0;
+      }
+      .case-notes td,
+      .case-notes th {
+        padding-inline: 4px;
+        white-space: normal;
+      }
+      .case-notes th:first-child,
+      .case-notes td:first-child {
+        padding-left: 0;
+      }
+      .case-notes td:last-child {
+        font-weight: 600;
+      }
+      .case-notes mark,
+      .panes mark {
+        background: #fff0bc;
+        color: inherit;
+      }
+      .jump {
+        font-weight: 600;
+        color: #185677;
+        text-decoration-color: currentColor;
+      }
+      .filters-toggle {
+        display: none;
+      }
+      .trace td:last-child {
+        font-family: Consolas, monospace;
+      }
+      .overlap tbody tr:first-child td:last-child {
+        color: var(--accent);
+        font-weight: 650;
+      }
+      .overlap tbody tr:last-child td:nth-child(2) {
+        color: var(--teal);
+        font-weight: 650;
+      }
+      .case-notes p {
+        margin: 8px 0;
+      }
+      .id {
+        font-family: Consolas, monospace;
+        overflow-wrap: anywhere;
+      }
+      form {
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 15px 0 12px;
+      }
+      input,
+      select {
+        font-size: 14px;
+        background: white;
+        border: 1px solid #c1c5bf;
+        padding: 9px 12px;
+        border-radius: 3px;
+      }
+      input {
+        flex: 1;
+        min-width: 170px;
+      }
+      .results {
+        display: grid;
+        grid-template-columns: 31% minmax(0, 1fr);
+        margin: 10px 0 0;
+        border-top: 1px solid var(--ink);
+        border-bottom: 1px solid var(--rule);
+      }
+      #listing {
+        max-height: 70vh;
+        overflow: auto;
+        border-right: 1px solid var(--rule);
+      }
+      #listing button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: 0;
+        border-bottom: 1px solid var(--rule);
+        padding: 15px 18px;
+        font-weight: 600;
+      }
+      #listing button:hover {
+        background: var(--wash);
+      }
+      #listing button[aria-current="true"] {
+        box-shadow: inset 3px 0 var(--accent);
+        background: #fdf2eb;
+      }
+      #listing button:focus-visible {
+        outline-offset: -3px;
+      }
+      #listing small {
+        display: block;
+        margin-top: 5px;
+        font-weight: 400;
+      }
+      article {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        padding: 17px 0 30px 32px;
+      }
+      article h2 {
+        font-size: 23px;
+        margin: 6px 0 10px;
+        letter-spacing: -0.025em;
+      }
+      .panes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin: 24px 0 18px;
+        gap: 28px;
+      }
+      .panes section {
+        min-width: 0;
+        border-top: 2px solid #334956;
+        margin: 0;
+        padding: 12px 0;
+        display: grid;
+        grid-row: span 5;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+      }
+      .panes section + section {
+        border-color: var(--accent);
+      }
+      .panes .mono {
+        margin: 19px 0 4px;
+        font-weight: 500;
+      }
+      .panes strong {
+        font:
+          600 23px/1.3 Consolas,
+          monospace;
+        white-space: pre-wrap;
+      }
+      .panes strong.long {
+        font:
+          600 15px/1.45 "Segoe UI",
+          system-ui,
+          sans-serif;
+      }
+      .panes:has(details) section {
+        grid-row: span 6;
+      }
+      .panes p {
+        white-space: pre-wrap;
+      }
+      .panes strong + p {
+        font-size: 14px;
+      }
+      article .note {
+        border-top: 1px solid var(--rule);
+        padding-top: 12px;
+      }
+      details {
+        margin-top: 14px;
+      }
+      summary {
+        font-size: 14px;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 13px;
+      }
+      .compact,
+      .mobile-picker {
+        display: none;
+      }
+      .quality strong {
+        color: var(--teal);
+      }
+      .duration {
+        display: grid;
+        grid-template-columns: 1fr 70px;
+        align-items: center;
+        gap: 12px;
+      }
+      .duration i {
+        display: block;
+        height: 7px;
+        background: #466978;
+      }
+      .timing td:nth-child(2) {
+        width: 50%;
+      }
+      .answers td small,
+      .compact small {
+        display: block;
+        font-size: 12px;
+        font-weight: 400;
+      }
+      .answers td {
+        padding-block: 7px;
+      }
+      .primary tr td:nth-child(2) span {
+        font-weight: 650;
+      }
+      main > details {
+        border-top: 1px solid var(--rule);
+        padding-top: 13px;
+      }
+      main > details p {
+        font-size: 14px;
+        margin-top: 10px;
+      }
+      main > details summary {
+        font-size: 15px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .panes strong {
+        display: block;
+        margin-top: 12px;
+      }
+      .panes .mono {
+        margin-top: 13px;
+      }
+      .panes h3 span {
+        display: block;
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--dim);
+      }
+
+      @media (min-width: 1051px) {
+        .benchmarks section {
+          margin-top: 0;
+        }
+      }
+      @media (max-width: 1050px) {
+        .benchmarks {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        nav {
+          gap: 25px;
+        }
+        nav div {
+          gap: 17px;
+        }
+        th,
+        td {
+          font-size: 14px;
+          padding: 9px 6px;
+        }
+        th {
+          font-size: 12px;
+        }
+        .panes {
+          gap: 15px;
+        }
+        article {
+          padding-left: 20px;
+        }
+        .comparison {
+          grid-template-columns: 1.3fr 1fr;
+          gap: 4%;
+        }
+      }
+      @media (max-width: 820px) {
+        nav {
+          flex-wrap: wrap;
+          padding-top: 14px;
+          gap: 6px;
+        }
+        nav div {
+          order: 3;
+          flex: 0 0 100%;
+        }
+        nav a {
+          padding: 10px 0 9px;
+        }
+        .results,
+        .case-notes {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        article {
+          padding-left: 0;
+        }
+        .lede {
+          font-size: 15px;
+        }
+        .comparison {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        nav,
+        main,
+        footer {
+          width: calc(100% - 32px);
+        }
+        nav div {
+          justify-content: space-between;
+          gap: 6px;
+        }
+        nav a {
+          font-size: 13px;
+        }
+        nav span {
+          font-size: 12px;
+        }
+        .brand {
+          font-size: 22px;
+        }
+        .comparison {
+          padding-block: 13px;
+        }
+        .ranking td,
+        .ranking th {
+          padding-block: 6px;
+        }
+        .ranking {
+          margin-top: 5px;
+        }
+        h2 {
+          font-size: 18px;
+        }
+        main {
+          padding-top: 19px;
+        }
+        .lede {
+          margin-bottom: 14px;
+          line-height: 1.4;
+        }
+        .filters-toggle {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          border: 0;
+          border-bottom: 1px solid var(--rule);
+          background: transparent;
+          padding: 10px 0;
+          width: 100%;
+          text-align: left;
+          font-size: 14px;
+          color: var(--dim);
+        }
+        .filters-toggle span {
+          color: #185677;
+          font-weight: 600;
+        }
+        .filters-toggle[aria-expanded="false"] + form {
+          display: none;
+        }
+        form {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 7px;
+          margin: 12px 0;
+        }
+        form select:first-child,
+        form input {
+          grid-column: 1/-1;
+        }
+        form input {
+          grid-row: 1;
+          min-width: 0;
+        }
+        form select {
+          padding-inline: 6px;
+        }
+        #listing {
+          display: none;
+        }
+        .mobile-picker {
+          display: flex;
+          gap: 7px;
+          margin: 8px 0 12px;
+          align-items: center;
+        }
+        .mobile-picker select {
+          flex: 1;
+          text-overflow: ellipsis;
+          font-size: 16px;
+          height: 42px;
+        }
+        .filters-toggle[aria-expanded="false"] + form + .muted:not(.empty) {
+          display: none;
+        }
+        .mobile-picker button {
+          border: 1px solid #bbbfb9;
+          border-radius: 3px;
+          background: white;
+          width: 42px;
+          height: 41px;
+          font-size: 20px;
+        }
+        .mobile-picker button:disabled {
+          opacity: 0.45;
+          cursor: default;
+        }
+        .mobile-picker[hidden] {
+          display: none;
+        }
+        article h2 {
+          text-wrap: balance;
+          font-size: 20px;
+        }
+        article {
+          padding-block: 13px;
+        }
+        .panes {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 16px;
+          margin: 15px 0;
+        }
+        .panes strong {
+          font-size: 20px;
+        }
+        .panes:has(.long) {
+          grid-template-columns: 1fr;
+        }
+        .panes strong.long {
+          font-size: 14px;
+        }
+        .panes p {
+          font-size: 14px;
+        }
+        .panes h3 {
+          font-size: 15px;
+        }
+        .panes .mono {
+          font-size: 12px;
+        }
+        .panes section {
+          padding-block: 8px;
+        }
+        .panes strong + p {
+          font-size: 13px;
+        }
+        .case-notes {
+          gap: 16px;
+        }
+        .panel {
+          margin-top: 18px;
+          padding-top: 14px;
+        }
+        section > p {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 700px) {
+        .wide {
+          display: none;
+        }
+        .compact {
+          display: table;
+          margin-top: 8px;
+        }
+        th,
+        td {
+          font-size: 13px;
+          padding: 9px 4px;
+        }
+        th {
+          font-size: 12px;
+        }
+        .compact th,
+        .compact td {
+          white-space: normal;
+          padding-block: 6px;
+        }
+        .compact th a {
+          color: var(--ink);
+          font-size: 13px;
+        }
+        .compact td {
+          font-size: 14px;
+        }
+        .compact .gain,
+        .compact .loss {
+          font-weight: 600;
+        }
+        .compact th:first-child {
+          width: 26%;
+        }
+        .scroll td,
+        .scroll th {
+          white-space: normal;
+        }
+        .quality th,
+        .quality td {
+          padding-inline: 2px;
+        }
+        .quality td:first-child,
+        .quality th:first-child {
+          padding-left: 0;
+        }
+        .quality th:not(:first-child) {
+          width: 19%;
+        }
+        .duration {
+          gap: 7px;
+          grid-template-columns: 1fr 58px;
+        }
+        .answers th:first-child {
+          width: 30%;
+        }
+        .answers th:not(:first-child) {
+          max-width: 78px;
+        }
+        .answers td {
+          font-size: 14px;
+        }
+        .prompt td {
+          font-size: 13px;
+        }
+        .method,
+        footer {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 370px) {
+        nav,
+        main,
+        footer {
+          width: calc(100% - 22px);
+        }
+        nav a {
+          font-size: 12px;
+        }
+        nav span {
+          font-size: 11px;
+        }
+        nav div {
+          gap: 3px;
+        }
+        h1 {
+          font-size: 22px;
+        }
+        .quality td,
+        .timing td,
+        .prompt td {
+          font-size: 12px;
+        }
+        .compact td,
+        .compact th a {
+          font-size: 12px;
+        }
+        .compact small {
+          font-size: 11px;
+        }
+        .cutoffs button {
+          grid-template-columns: 19px 56px 1fr 42px;
+          padding-inline: 8px;
+        }
+        .scroll td,
+        .scroll th {
+          padding-inline: 2px;
+        }
+        .panes {
+          gap: 10px;
+        }
+        .panes strong {
+          font-size: 19px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Report">
+        <strong class="brand"
+          ><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true">
+            <path d="M1 22 H8 L20 6 H29" fill="none" stroke="#b33d19" stroke-width="3.5" />
+            <path
+              d="M1 6 H8 L13 12 M17 17 L21 22 H29"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3.5"
+            /></svg
+          >RAG Triage</strong
+        >
+        <div>
+          <a href="#overview">Overview</a><a href="#retrieval">Retrieval</a
+          ><a href="#generation">Generation</a><a href="#cases">Case explorer</a>
+        </div>
+        <span id="mode"></span>
+      </nav>
+    </header>
+    <main id="main"></main>
+    <footer id="footer"></footer>
+    <script id="data" type="application/json">
+      __PAYLOAD__
+    </script>
+    <script>
+      "use strict";
+      /* comparison.js */
+      const $ = (id) => document.getElementById(id),
+        d = JSON.parse($("data").textContent),
+        s = d.study,
+        r = d.retrieval,
+        methods = r.methods,
+        groups = s.confirmation.groups,
+        primary = s.primary,
+        names = {
+          overlap: "Overlap",
+          bm25: "BM25",
+          dense: "BGE small",
+          hybrid: "Hybrid RRF",
+          reference: "Reference",
+          mixed: "Mixed",
+          notice: "Notice",
+          empty: "Empty",
+        },
+        pct = (f) => (f == null ? "—" : (100 * f).toFixed(1) + "%"),
+        pp = (f) => (f > 0 ? "+" : "") + (100 * f).toFixed(2).replace("-", "−"),
+        pair = r.contrasts.hybrid,
+        main = $("main");
+      function add(parent, tag, text = "", cls = "") {
+        let e = document.createElement(tag);
+        e.className = cls;
+        e.textContent = text;
+        parent.append(e);
+        return e;
+      }
+      function intro(title, text) {
+        add(main, "h1", title);
+        add(main, "p", text, "lede");
+      }
+      function panel(parent, title, sub) {
+        const el = add(parent, "section", "", "panel");
+        add(el, "h2", title);
+        if (sub) add(el, "p", sub);
+        return el;
+      }
+      function table(el, labels, rows, cls = "") {
+        const area = add(el, "div", "", "scroll"),
+          t = add(area, "table", "", cls);
+        const tr = add(add(t, "thead"), "tr");
+        labels.forEach((k) => (add(tr, "th", k).scope = "col"));
+        const body = add(t, "tbody");
+        for (const row of rows) {
+          const line = add(body, "tr");
+          row.forEach((value) => {
+            add(line, "td").append(value);
+          });
+        }
+      }
+      const retrievalCount = r.runs.bm25.n.toLocaleString("en-US"),
+        documentCount = r.runs.bm25.documents.toLocaleString("en-US");
+      const cutoffs = [1, 3, 5, 10];
+      let cutoff = 5;
+      function comparison() {
+        const region = add(main, "div", "", "comparison");
+        const fig = add(region, "figure");
+        add(fig, "h2", "Change in source hits");
+        add(fig, "figcaption", "Hybrid minus BM25 at each cutoff");
+        const buttons = add(fig, "div", "", "cutoffs");
+        buttons.setAttribute("role", "group");
+        buttons.setAttribute("aria-label", "Retrieval cutoff");
+        const side = add(region, "div");
+        const heading = add(side, "h2");
+        heading.setAttribute("aria-live", "polite");
+        const scores = add(side, "table", "", "ranking");
+        const head = add(add(scores, "thead"), "tr");
+        for (const caption of ["Retriever", "Hits", "Hit rate"])
+          add(head, "th", caption).scope = "col";
+        const body = add(scores, "tbody");
+        function select(k) {
+          cutoff = k;
+          heading.textContent = k === 1 ? "Source ranked first" : "Source in the top " + k;
+          body.replaceChildren();
+          cutoffs.forEach((v, i) =>
+            buttons.children[i].setAttribute("aria-pressed", String(k === v)),
+          );
+          for (const { method, hits, rate } of rankedMethods(r.runs, methods, k)) {
+            const row = add(body, "tr");
+            add(row, "td", names[method]);
+            add(row, "td", hits.toLocaleString("en-US"));
+            add(row, "td", (rate * 100).toFixed(2) + "%");
+          }
+        }
+        const changes = sourceDeltas(r.runs, cutoffs);
+        const low = Math.min(0, ...changes);
+        const span = Math.max(0, ...changes) - low || 1;
+        buttons.style.setProperty("--zero", (-100 * low) / span + "%");
+        cutoffs.forEach((k, i) => {
+          const delta = changes[i];
+          const button = add(buttons, "button", "Top " + k);
+          button.setAttribute("aria-label", "Top " + k);
+          const track = add(button, "span", "", "track");
+          const cls = delta < 0 ? "loss" : delta > 0 ? "gain" : "";
+          const bar = add(track, "i", "", cls);
+          bar.style.width = (100 * Math.abs(delta)) / span + "%";
+          const count = add(
+            button,
+            "strong",
+            (delta > 0 ? "+" : "") + String(delta).replace("-", "−"),
+            cls,
+          );
+          count.id = "delta-" + k;
+          button.setAttribute("aria-describedby", count.id);
+          button.onclick = () => select(k);
+        });
+        select(cutoff);
+      }
+
+      function pairedOutcomes() {
+        const section = add(main, "section");
+        add(section, "h2", "Gains and losses by study");
+        const measures = [
+          [
+            "Source in top 5",
+            "#retrieval",
+            retrievalCount,
+            pair.both_hit + pair.regression,
+            pair.both_hit + pair.fix,
+            pair.fix,
+            pair.regression,
+            pair,
+          ],
+          [
+            "Exact match",
+            "#generation",
+            primary.n,
+            groups["explicit/bm25"].exact.sum,
+            groups["explicit/hybrid"].exact.sum,
+            primary.gains,
+            primary.losses,
+            primary,
+          ],
+        ];
+        const rows = measures.map(([name, route, n, baseline, candidate, gained, lost, stats]) => {
+          const label = document.createDocumentFragment();
+          add(label, "a", name).href = route;
+          add(label, "small", n + " questions");
+          return [
+            label,
+            baseline.toLocaleString("en-US"),
+            candidate.toLocaleString("en-US"),
+            "+" + gained,
+            "−" + lost,
+            pp(stats.delta) + " pp",
+            stats.ci95.map(pp).join(" to "),
+          ];
+        });
+        const headers = ["Measure", "BM25", "Hybrid", "Gained", "Lost", "Change", "95% interval"];
+        table(section, headers, rows, "paired wide");
+        const compact = add(section, "table", "", "compact");
+        const head = add(add(compact, "thead"), "tr");
+        add(head, "th", "Measure");
+        for (const [name, route, n] of measures) {
+          const col = add(head, "th");
+          add(col, "a", name).href = route;
+          add(col, "small", n + " questions");
+        }
+        const body = add(compact, "tbody");
+        headers.slice(1).forEach((key, i) => {
+          const row = add(body, "tr");
+          add(row, "th", key).scope = "row";
+          for (const values of rows)
+            add(row, "td", values[i + 1], i === 2 ? "gain" : i === 3 ? "loss" : "");
+        });
+        add(
+          section,
+          "p",
+          `Retrieval used ${pair.groups} articles. The answer study took one question from each of ${primary.n} other articles and used the first result. Changes are in percentage points (pp).`,
+          "method",
+        );
+        if (!d.local) {
+          const note = add(section, "p", "", "note");
+          add(note, "a", "Lost match · Spain’s 15 days vs. Jordan’s six months", "jump").href =
+            "#generation";
+        }
+      }
+      function overview() {
+        intro(
+          "BM25 vs. hybrid search",
+          `Across ${retrievalCount} questions, BM25 ranked the source first more often. Hybrid found more sources in the top five.`,
+        );
+        comparison();
+        pairedOutcomes();
+      }
+      function disclosure(parent, heading) {
+        const el = add(parent, "details");
+        add(el, "summary", heading);
+        return el;
+      }
+      function retrieval() {
+        intro(
+          "Source retrieval",
+          retrievalCount +
+            " questions across " +
+            documentCount +
+            " paragraphs. A hit means the search returned the annotated source.",
+        );
+        const metrics = add(main, "div", "", "benchmarks");
+        const results = panel(metrics, "Source hit rate");
+        const best = cutoffs.map((k) => rankedMethods(r.runs, methods, k)[0].rate);
+        table(
+          results,
+          ["Method", ...cutoffs.map((k) => "Top " + k)],
+          methods.map((m) => [
+            names[m],
+            ...cutoffs.map((k, i) => {
+              const rate = r.runs[m].metrics["hit" + k];
+              const a = document.createElement(rate === best[i] ? "strong" : "span");
+              a.textContent = pct(rate);
+              return a;
+            }),
+          ]),
+          "quality",
+        );
+        const timing = panel(metrics, "Search time and memory");
+        const longest = Math.max(...methods.map((m) => r.runs[m].p95_ms));
+        table(
+          timing,
+          ["Method", "p95 time", "Peak RAM"],
+          methods.map((m) => {
+            const run = r.runs[m];
+            const time = document.createElement("span");
+            time.className = "duration";
+            const bar = add(time, "i");
+            bar.style.width = (100 * run.p95_ms) / longest + "%";
+            add(time, "span", run.p95_ms.toFixed(2) + " ms");
+            return [names[m], time, (run.peak_bytes / 1048576).toFixed(0) + " MiB"];
+          }),
+          "timing",
+        );
+        add(timing, "p", "95th percentile, one CPU run on a Ryzen 7 7800X3D.", "method");
+        const paired = panel(main, "Where the top five differed");
+        table(
+          paired,
+          ["BM25", "Hybrid hit", "Hybrid miss"],
+          [
+            ["Hit", pair.both_hit.toLocaleString("en-US"), pair.regression],
+            ["Miss", pair.fix, pair.both_miss],
+          ],
+          "overlap",
+        );
+        const delta = add(paired, "p", "", "method");
+        delta.append(
+          "Hybrid recovered " +
+            pair.fix +
+            " sources BM25 missed and lost " +
+            pair.regression +
+            " that BM25 found. That’s a change of ",
+        );
+        add(delta, "strong", pp(pair.delta) + " percentage points");
+        delta.append(" (95% interval " + pair.ci95.map(pp).join(" to ") + ").");
+        const more = disclosure(main, "Ranking metrics and test setup");
+        table(
+          more,
+          ["Method", "MRR@100", "nDCG@10"],
+          methods.map((m) => [
+            names[m],
+            r.runs[m].metrics.mrr100.toFixed(3),
+            r.runs[m].metrics.ndcg10.toFixed(3),
+          ]),
+        );
+        add(
+          more,
+          "p",
+          "Study 001 used " +
+            pair.groups +
+            " articles. Hybrid RRF combines the BM25 and BGE small results by reciprocal rank fusion.",
+        );
+        add(
+          more,
+          "p",
+          "Each question has one labeled source, so hit rate equals recall. Another passage could still answer it. Mean reciprocal rank (MRR) averages 1/rank for the source, counting misses through rank 100 as zero. nDCG@10 gives the source less credit at lower ranks and none outside the top ten.",
+        );
+        add(
+          more,
+          "p",
+          "BGE used eight threads. Hybrid reused the vector index. The interval resamples articles.",
+        );
+      }
+      function generation() {
+        intro(
+          "Answers from the first passage",
+          `On ${primary.n} questions with Qwen3 0.6B, switching from BM25 to hybrid gained ${primary.gains} exact matches and lost ${primary.losses}.`,
+        );
+        const notes = add(main, "div", "", "case-notes");
+        if (!d.local) {
+          const example = panel(notes, "A deadline in days");
+          const question = add(example, "p", "Which article sets the deadline in ");
+          add(question, "mark", "days");
+          question.append(" for a monarch to sign a bill?");
+          table(
+            example,
+            ["Search", "First result", "Answer"],
+            [
+              ["BM25", "Spain, 15 days", "Article 91."],
+              ["Hybrid", "Jordan, 6 months", "Article 93."],
+            ],
+            "trace",
+          );
+          add(
+            example,
+            "p",
+            "The question left out the country. Hybrid ranked the Spanish passage second, so the model saw only the Jordanian deadline.",
+          );
+          add(example, "small", "First lost match. Question paraphrased.");
+        } else {
+          const example = panel(notes, "Question review");
+          add(example, "a", "Compare responses and passages", "jump").href = "#cases";
+        }
+        const flow = panel(notes, "Exact matches gained and lost");
+        const outcomes = sourceOutcomes(s);
+        table(flow, ["Source ranked first by", "Cases", "Gained", "Lost"], outcomes, "outcomes");
+        const [, recovered, newMatches] = outcomes[0];
+        const reference = groups["explicit/reference"].exact;
+        add(
+          flow,
+          "p",
+          `When hybrid moved the source to first place, ${newMatches}/${recovered} answers matched. ` +
+            `With the source supplied directly, ${reference.sum}/${reference.n} matched across the full sample.`,
+        );
+        function count(m) {
+          if (!m.n) return "—";
+          const f = document.createDocumentFragment();
+          add(f, "span", pct(m.rate));
+          add(f, "small", m.sum + "/" + m.n);
+          return f;
+        }
+        const rows = ["bm25", "hybrid", "reference", "empty", "mixed", "notice"].map((key) => [
+          key,
+          groups["explicit/" + key],
+        ]);
+        const contexts = {
+          ...names,
+          reference: "Reference",
+          empty: "No passage",
+          mixed: "Ref. + extra",
+          notice: "Unrelated text",
+        };
+        const section = panel(main, "Answer scores");
+        function scores(parent, subset, cls) {
+          table(
+            parent,
+            ["Passage", "Exact match", "Refusal", "Token F1"],
+            subset.map(([key, a]) => [
+              contexts[key],
+              count(a.exact),
+              count(a.refusal),
+              pct(a.f1.rate),
+            ]),
+            cls,
+          );
+        }
+        scores(section, rows.slice(0, 2), "answers primary");
+        const report = add(section, "p", "", "method");
+        add(report, "strong", "Exact match " + pp(primary.delta) + " percentage points");
+        report.append(" (95% interval " + primary.ci95.map(pp).join(" to ") + ").");
+        if (primary.ci95[0] <= 0 && primary.ci95[1] >= 0)
+          report.append(" The result is inconclusive.");
+        const controls = disclosure(main, "Passage controls");
+        scores(controls, rows.slice(2), "answers");
+        add(
+          controls,
+          "p",
+          "The reference is the annotated paragraph. The last two controls use the first 50 questions with an extra passage or an unrelated weather notice.",
+        );
+        const refusal = groups["explicit/empty"].refusal;
+        const other = disclosure(main, "Coverage and exact match on attempts");
+        table(
+          other,
+          ["Passage", "Attempted", "Exact if attempted"],
+          rows.map(([key, a]) => [contexts[key], count(a.coverage), count(a.selective)]),
+          "answers",
+        );
+        add(
+          other,
+          "p",
+          "A dash means there were no attempts. Without a passage, " +
+            (refusal.n - refusal.sum) +
+            " of " +
+            refusal.n +
+            " responses missed the refusal rule. Some declined in other words.",
+        );
+        const prompts = disclosure(main, "Prompt comparison on 12 development questions");
+        const dev = s.development.groups;
+        table(
+          prompts,
+          ["Prompt", "Ref. exact", "Ref. refusal", "Tried without text"],
+          ["minimal", "conservative", "explicit12", "structured"].map((m) => [
+            m.replace("12", ""),
+            count(dev[m + "/reference"].exact),
+            count(dev[m + "/reference"].refusal),
+            count(dev[m + "/empty"].coverage),
+          ]),
+          "prompt answers",
+        );
+        const scoring = disclosure(main, "Study design and scoring");
+        add(
+          scoring,
+          "p",
+          "Study 004 used one question per article, Q8 quantization, a fixed prompt and greedy decoding.",
+        );
+        add(
+          scoring,
+          "p",
+          "Study 004 compares the whole reply with each reference, ignoring one final sentence mark. Token F1 measures word overlap. Refusals follow a wording rule. The study did not collect citations. Human review is pending.",
+        );
+      }
+      const labels = { match: "match", mismatch: "miss", refusal: "refusal", blank: "blank" };
+      const unchanged = {
+        match: "Both matched",
+        mismatch: "Neither matched",
+        refusal: "Both declined",
+        blank: "Both blank",
+      };
+
+      function showAnswer(panes, q, method) {
+        const result = q.conditions[method];
+        const pane = add(panes, "section");
+        const heading = add(pane, "h3", names[method]);
+        if (method in q.ranks) add(heading, "span", "Source rank " + (q.ranks[method] ?? ">100"));
+        else add(heading, "span", "Supplied directly");
+        const answer = add(
+          pane,
+          "strong",
+          result.answer || "No output",
+          result.em ? "gain" : result.label === "refusal" ? "" : "loss",
+        );
+        if (answer.textContent.length > 14) answer.classList.add("long");
+        add(
+          pane,
+          "p",
+          {
+            match: "Exact match",
+            mismatch: "No exact match",
+            refusal: "Refusal",
+            blank: "Blank response",
+          }[result.label],
+        );
+        let context = "No context";
+        if (method === "mixed") context = "Reference and extra passage";
+        else if (result.source_in_input) context = "Reference passage";
+        else if (result.context) context = "Other passage";
+        add(pane, "div", context, "mono");
+        const passage = add(pane, "p", result.context || "No passage supplied");
+        const excerpt = result.answer?.replace(/\.$/, "");
+        const start = excerpt && result.label !== "refusal" ? result.context?.indexOf(excerpt) : -1;
+        if (start >= 0) {
+          passage.textContent = result.context.slice(0, start);
+          add(passage, "mark", excerpt);
+          passage.append(result.context.slice(start + excerpt.length));
+        }
+        if (result.prompt) {
+          const det = add(pane, "details");
+          add(det, "summary", "Exact input");
+          add(det, "pre", result.prompt);
+        }
+      }
+
+      function showCase(article, q, baseline, comparison) {
+        article.replaceChildren();
+        if (d.local) add(article, "span", q.id, "id");
+        add(article, "h2", q.question);
+        add(article, "p", "Reference answer · " + q.answers.join(" / "));
+        const panes = add(article, "div", "", "panes");
+        showAnswer(panes, q, baseline);
+        showAnswer(panes, q, comparison);
+        if (!d.local && comparison === "hybrid" && q.note) add(article, "div", q.note, "note");
+      }
+
+      function explorer() {
+        add(main, "h1", "Case explorer");
+        add(
+          main,
+          "p",
+          d.local
+            ? "Study 004 · Qwen3 0.6B · Fixed prompt"
+            : "These examples use Study 004 scoring. The trace CLI also checks citations and keeps final punctuation.",
+          "lede",
+        );
+        const toggle = add(main, "button", "", "filters-toggle");
+        toggle.setAttribute("aria-expanded", String(d.local));
+        toggle.setAttribute("aria-controls", "filters");
+        const form = add(main, "form");
+        form.id = "filters";
+        form.onsubmit = (e) => e.preventDefault();
+        function select(label, values) {
+          const el = add(form, "select");
+          el.setAttribute("aria-label", label);
+          for (const [k, v] of Object.entries(values)) add(el, "option", v).value = k;
+          return el;
+        }
+        const compare = select("Comparison", {
+          hybrid: "BM25 → Hybrid",
+          reference: "BM25 → Reference",
+          ...(d.local
+            ? {
+                mixed: "Reference → Mixed",
+                empty: "Reference → Empty",
+                notice: "Reference → Notice",
+              }
+            : {}),
+        });
+        const outcome = select("Outcome", {
+          all: "All outcomes",
+          loss: "Regressions",
+          gain: "Recoveries",
+          refusal: "Source + refusal",
+          miss: "Source missing",
+          same: "Unchanged score",
+        });
+        const order = select("Sort", {
+          sample: "Sample order",
+          alpha: "Question A–Z",
+          rank: "Largest rank change",
+        });
+        const search = add(form, "input");
+        search.type = "search";
+        search.placeholder = d.local
+          ? "Search question, answer or ID"
+          : "Search questions and answers";
+        search.setAttribute("aria-label", "Search cases");
+        function updateToggle() {
+          const expanded = toggle.getAttribute("aria-expanded") === "true";
+          toggle.textContent = compare.selectedOptions[0].textContent;
+          const n =
+            Number(outcome.value !== "all") +
+            Number(!!search.value) +
+            Number(order.value !== "sample");
+          add(
+            toggle,
+            "span",
+            expanded ? "Hide filters −" : "Filters" + (n ? " (" + n + ")" : "") + " +",
+          );
+        }
+        toggle.onclick = () => {
+          toggle.setAttribute(
+            "aria-expanded",
+            String(toggle.getAttribute("aria-expanded") !== "true"),
+          );
+          updateToggle();
+        };
+        const count = add(main, "p", "", "muted");
+        count.setAttribute("role", "status");
+        const picker = add(main, "div", "", "mobile-picker");
+        function stepButton(label, symbol) {
+          const button = add(picker, "button", symbol);
+          button.setAttribute("aria-label", label);
+          return button;
+        }
+        const previous = stepButton("Previous case", "←");
+        const choice = add(picker, "select");
+        choice.setAttribute("aria-label", "Selected question");
+        const next = stepButton("Next case", "→");
+        const results = add(main, "div", "", "results"),
+          list = add(results, "div"),
+          article = add(results, "article");
+        list.id = "listing";
+        const rankOption = order.querySelector('option[value="rank"]');
+        function render() {
+          const method = compare.value;
+          const result = compareCases(d.cases, method, order.value, outcome.value, search.value);
+          rankOption.disabled = !result.ranked;
+          order.value = result.order;
+          updateToggle();
+          const { rows, total, baseline } = result;
+          const n = rows.length;
+          count.classList.toggle("empty", !n);
+          count.textContent = n === total ? n + " cases" : n + " of " + total + " cases";
+          picker.hidden = !n;
+          choice.replaceChildren();
+          list.replaceChildren();
+          list.scrollTop = 0;
+
+          function selectIndex(index) {
+            choice.selectedIndex = index;
+            previous.disabled = index === 0;
+            next.disabled = index === n - 1;
+            for (const button of list.children) {
+              button.setAttribute("aria-current", String(button === list.children[index]));
+            }
+            showCase(article, rows[index].q, baseline, method);
+          }
+          previous.onclick = () => selectIndex(choice.selectedIndex - 1);
+          next.onclick = () => selectIndex(choice.selectedIndex + 1);
+          choice.onchange = () => selectIndex(choice.selectedIndex);
+          for (const [index, { q, left, right, change }] of rows.entries()) {
+            const title = d.local ? q.question : q.title;
+            add(choice, "option", `${index + 1} / ${n} · ${title}`);
+            const button = add(list, "button", q.question);
+            const summary =
+              left.label === right.label
+                ? unchanged[left.label]
+                : labels[left.label] + " → " + labels[right.label];
+            add(button, "small", summary, change === "same" ? "" : change);
+            button.onclick = () => selectIndex(index);
+          }
+          if (n) selectIndex(0);
+          else {
+            article.replaceChildren();
+            add(article, "h2", "No matches. Try a different filter or search.");
+          }
+        }
+        form.oninput = render;
+        render();
+      }
+
+      const studyFooter = "Custom SQuAD 2.0 experiments · December 2026";
+      if (d.local) {
+        $("footer").textContent = studyFooter;
+        add(
+          $("footer"),
+          "a",
+          " SQuAD 2.0, Rajpurkar, Jia and Liang et al. · reorganized excerpts",
+        ).href = "https://rajpurkar.github.io/SQuAD-explorer/";
+        add($("footer"), "a", " CC BY-SA 4.0").href =
+          "https://creativecommons.org/licenses/by-sa/4.0/";
+      }
+      function route() {
+        let views = { overview, retrieval, generation, cases: explorer },
+          key = location.hash.slice(1);
+        if (!Object.hasOwn(views, key)) key = d.local ? "cases" : "overview";
+        for (let a of document.querySelectorAll("nav a"))
+          a.setAttribute("aria-current", String(a.hash === "#" + key));
+        $("mode").textContent = d.local
+          ? "Private replay"
+          : key === "cases"
+            ? "Synthetic examples"
+            : "SQuAD 2.0 · English";
+        if (!d.local)
+          $("footer").textContent =
+            key === "cases"
+              ? "These transit examples are excluded from the benchmark scores."
+              : studyFooter;
+        main.replaceChildren();
+        views[key]();
+        window.scrollTo(0, 0);
+      }
+      window.onhashchange = route;
+      route();
+    </script>
+  </body>
+</html>

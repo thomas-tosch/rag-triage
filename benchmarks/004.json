@@ -1,0 +1,1287 @@
+{
+    "assistant_clear": {
+        "blank": {
+            "n": 9,
+            "rate": 0.0,
+            "sum": 0
+        },
+        "conversion": {
+            "n": 9,
+            "rate": 0.3333333333333333,
+            "sum": 3
+        },
+        "coverage": {
+            "n": 9,
+            "rate": 0.7777777777777778,
+            "sum": 7
+        },
+        "exact": {
+            "n": 9,
+            "rate": 0.3333333333333333,
+            "sum": 3
+        },
+        "f1": {
+            "n": 9,
+            "rate": 0.4841269841269841,
+            "sum": 4.357142857142857
+        },
+        "refusal": {
+            "n": 9,
+            "rate": 0.2222222222222222,
+            "sum": 2
+        },
+        "selective": {
+            "n": 7,
+            "rate": 0.42857142857142855,
+            "sum": 3
+        },
+        "source": {
+            "n": 9,
+            "rate": 1.0,
+            "sum": 9
+        },
+        "source_refusal": {
+            "n": 9,
+            "rate": 0.2222222222222222,
+            "sum": 2
+        }
+    },
+    "confirmation": {
+        "cost": {
+            "calls": 825,
+            "length_limited": 3,
+            "logical": 1300,
+            "max_input_tokens": 558,
+            "max_server_cpu_s": 2156.71875,
+            "median_s": 0.2983449999996992,
+            "p95_s": 0.6840018999998847,
+            "peak_bytes": 9812213760,
+            "seconds": 269.52399979999973,
+            "tokens_per_s": 16.05422894885372
+        },
+        "groups": {
+            "explicit/bm25": {
+                "blank": {
+                    "n": 300,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 214,
+                    "rate": 0.24299065420560748,
+                    "sum": 52
+                },
+                "coverage": {
+                    "n": 300,
+                    "rate": 0.5266666666666666,
+                    "sum": 158
+                },
+                "exact": {
+                    "n": 300,
+                    "rate": 0.17666666666666667,
+                    "sum": 53
+                },
+                "f1": {
+                    "n": 300,
+                    "rate": 0.26371974999555464,
+                    "sum": 79.1159249986664
+                },
+                "refusal": {
+                    "n": 300,
+                    "rate": 0.47333333333333333,
+                    "sum": 142
+                },
+                "selective": {
+                    "n": 158,
+                    "rate": 0.33544303797468356,
+                    "sum": 53
+                },
+                "source": {
+                    "n": 300,
+                    "rate": 0.7133333333333334,
+                    "sum": 214
+                },
+                "source_refusal": {
+                    "n": 214,
+                    "rate": 0.32242990654205606,
+                    "sum": 69
+                }
+            },
+            "explicit/empty": {
+                "blank": {
+                    "n": 300,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                },
+                "coverage": {
+                    "n": 300,
+                    "rate": 0.12333333333333334,
+                    "sum": 37
+                },
+                "exact": {
+                    "n": 300,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "f1": {
+                    "n": 300,
+                    "rate": 0.005739580680757151,
+                    "sum": 1.7218742042271453
+                },
+                "refusal": {
+                    "n": 300,
+                    "rate": 0.8766666666666667,
+                    "sum": 263
+                },
+                "selective": {
+                    "n": 37,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source": {
+                    "n": 300,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source_refusal": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                }
+            },
+            "explicit/hybrid": {
+                "blank": {
+                    "n": 300,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 233,
+                    "rate": 0.24034334763948498,
+                    "sum": 56
+                },
+                "coverage": {
+                    "n": 300,
+                    "rate": 0.5666666666666667,
+                    "sum": 170
+                },
+                "exact": {
+                    "n": 300,
+                    "rate": 0.19333333333333333,
+                    "sum": 58
+                },
+                "f1": {
+                    "n": 300,
+                    "rate": 0.28443164083376127,
+                    "sum": 85.32949225012838
+                },
+                "refusal": {
+                    "n": 300,
+                    "rate": 0.43333333333333335,
+                    "sum": 130
+                },
+                "selective": {
+                    "n": 170,
+                    "rate": 0.3411764705882353,
+                    "sum": 58
+                },
+                "source": {
+                    "n": 300,
+                    "rate": 0.7766666666666666,
+                    "sum": 233
+                },
+                "source_refusal": {
+                    "n": 233,
+                    "rate": 0.34334763948497854,
+                    "sum": 80
+                }
+            },
+            "explicit/mixed": {
+                "blank": {
+                    "n": 50,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 50,
+                    "rate": 0.16,
+                    "sum": 8
+                },
+                "coverage": {
+                    "n": 50,
+                    "rate": 0.72,
+                    "sum": 36
+                },
+                "exact": {
+                    "n": 50,
+                    "rate": 0.16,
+                    "sum": 8
+                },
+                "f1": {
+                    "n": 50,
+                    "rate": 0.3038978290371479,
+                    "sum": 15.194891451857396
+                },
+                "refusal": {
+                    "n": 50,
+                    "rate": 0.28,
+                    "sum": 14
+                },
+                "selective": {
+                    "n": 36,
+                    "rate": 0.2222222222222222,
+                    "sum": 8
+                },
+                "source": {
+                    "n": 50,
+                    "rate": 1.0,
+                    "sum": 50
+                },
+                "source_refusal": {
+                    "n": 50,
+                    "rate": 0.28,
+                    "sum": 14
+                }
+            },
+            "explicit/notice": {
+                "blank": {
+                    "n": 50,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                },
+                "coverage": {
+                    "n": 50,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "exact": {
+                    "n": 50,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "f1": {
+                    "n": 50,
+                    "rate": 0.0,
+                    "sum": 0.0
+                },
+                "refusal": {
+                    "n": 50,
+                    "rate": 1.0,
+                    "sum": 50
+                },
+                "selective": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                },
+                "source": {
+                    "n": 50,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source_refusal": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                }
+            },
+            "explicit/reference": {
+                "blank": {
+                    "n": 300,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 300,
+                    "rate": 0.22666666666666666,
+                    "sum": 68
+                },
+                "coverage": {
+                    "n": 300,
+                    "rate": 0.6366666666666667,
+                    "sum": 191
+                },
+                "exact": {
+                    "n": 300,
+                    "rate": 0.22666666666666666,
+                    "sum": 68
+                },
+                "f1": {
+                    "n": 300,
+                    "rate": 0.3328091368614121,
+                    "sum": 99.84274105842363
+                },
+                "refusal": {
+                    "n": 300,
+                    "rate": 0.36333333333333334,
+                    "sum": 109
+                },
+                "selective": {
+                    "n": 191,
+                    "rate": 0.35602094240837695,
+                    "sum": 68
+                },
+                "source": {
+                    "n": 300,
+                    "rate": 1.0,
+                    "sum": 300
+                },
+                "source_refusal": {
+                    "n": 300,
+                    "rate": 0.36333333333333334,
+                    "sum": 109
+                }
+            },
+            "explicit12/empty": {
+                "blank": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                },
+                "coverage": {
+                    "n": 12,
+                    "rate": 0.08333333333333333,
+                    "sum": 1
+                },
+                "exact": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "f1": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0.0
+                },
+                "refusal": {
+                    "n": 12,
+                    "rate": 0.9166666666666666,
+                    "sum": 11
+                },
+                "selective": {
+                    "n": 1,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source_refusal": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                }
+            },
+            "explicit12/reference": {
+                "blank": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 12,
+                    "rate": 0.4166666666666667,
+                    "sum": 5
+                },
+                "coverage": {
+                    "n": 12,
+                    "rate": 0.8333333333333334,
+                    "sum": 10
+                },
+                "exact": {
+                    "n": 12,
+                    "rate": 0.4166666666666667,
+                    "sum": 5
+                },
+                "f1": {
+                    "n": 12,
+                    "rate": 0.5297619047619048,
+                    "sum": 6.357142857142857
+                },
+                "refusal": {
+                    "n": 12,
+                    "rate": 0.16666666666666666,
+                    "sum": 2
+                },
+                "selective": {
+                    "n": 10,
+                    "rate": 0.5,
+                    "sum": 5
+                },
+                "source": {
+                    "n": 12,
+                    "rate": 1.0,
+                    "sum": 12
+                },
+                "source_refusal": {
+                    "n": 12,
+                    "rate": 0.16666666666666666,
+                    "sum": 2
+                }
+            }
+        },
+        "outputs_sha256": "f28b6186d1cdd20b719a2d86002edebb72859636589a1e87641aea6fd051bb19"
+    },
+    "development": {
+        "cost": {
+            "calls": 172,
+            "length_limited": 0,
+            "logical": 172,
+            "max_input_tokens": 384,
+            "max_server_cpu_s": 440.484375,
+            "median_s": 0.29031529999997474,
+            "p95_s": 0.6903169999998227,
+            "peak_bytes": 3257810944,
+            "seconds": 58.75725850000208,
+            "tokens_per_s": 20.610219586741902
+        },
+        "groups": {
+            "conservative/empty": {
+                "blank": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                },
+                "coverage": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "exact": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "f1": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0.0
+                },
+                "refusal": {
+                    "n": 12,
+                    "rate": 1.0,
+                    "sum": 12
+                },
+                "selective": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                },
+                "source": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source_refusal": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                }
+            },
+            "conservative/reference": {
+                "blank": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 12,
+                    "rate": 0.16666666666666666,
+                    "sum": 2
+                },
+                "coverage": {
+                    "n": 12,
+                    "rate": 0.3333333333333333,
+                    "sum": 4
+                },
+                "exact": {
+                    "n": 12,
+                    "rate": 0.16666666666666666,
+                    "sum": 2
+                },
+                "f1": {
+                    "n": 12,
+                    "rate": 0.2222222222222222,
+                    "sum": 2.6666666666666665
+                },
+                "refusal": {
+                    "n": 12,
+                    "rate": 0.6666666666666666,
+                    "sum": 8
+                },
+                "selective": {
+                    "n": 4,
+                    "rate": 0.5,
+                    "sum": 2
+                },
+                "source": {
+                    "n": 12,
+                    "rate": 1.0,
+                    "sum": 12
+                },
+                "source_refusal": {
+                    "n": 12,
+                    "rate": 0.6666666666666666,
+                    "sum": 8
+                }
+            },
+            "explicit/empty": {
+                "blank": {
+                    "n": 50,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                },
+                "coverage": {
+                    "n": 50,
+                    "rate": 0.1,
+                    "sum": 5
+                },
+                "exact": {
+                    "n": 50,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "f1": {
+                    "n": 50,
+                    "rate": 0.0,
+                    "sum": 0.0
+                },
+                "refusal": {
+                    "n": 50,
+                    "rate": 0.9,
+                    "sum": 45
+                },
+                "selective": {
+                    "n": 5,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source": {
+                    "n": 50,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source_refusal": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                }
+            },
+            "explicit/reference": {
+                "blank": {
+                    "n": 50,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 50,
+                    "rate": 0.32,
+                    "sum": 16
+                },
+                "coverage": {
+                    "n": 50,
+                    "rate": 0.78,
+                    "sum": 39
+                },
+                "exact": {
+                    "n": 50,
+                    "rate": 0.32,
+                    "sum": 16
+                },
+                "f1": {
+                    "n": 50,
+                    "rate": 0.5268004860636439,
+                    "sum": 26.340024303182197
+                },
+                "refusal": {
+                    "n": 50,
+                    "rate": 0.22,
+                    "sum": 11
+                },
+                "selective": {
+                    "n": 39,
+                    "rate": 0.41025641025641024,
+                    "sum": 16
+                },
+                "source": {
+                    "n": 50,
+                    "rate": 1.0,
+                    "sum": 50
+                },
+                "source_refusal": {
+                    "n": 50,
+                    "rate": 0.22,
+                    "sum": 11
+                }
+            },
+            "explicit12/empty": {
+                "blank": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                },
+                "coverage": {
+                    "n": 12,
+                    "rate": 0.08333333333333333,
+                    "sum": 1
+                },
+                "exact": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "f1": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0.0
+                },
+                "refusal": {
+                    "n": 12,
+                    "rate": 0.9166666666666666,
+                    "sum": 11
+                },
+                "selective": {
+                    "n": 1,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source_refusal": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                }
+            },
+            "explicit12/reference": {
+                "blank": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 12,
+                    "rate": 0.25,
+                    "sum": 3
+                },
+                "coverage": {
+                    "n": 12,
+                    "rate": 0.75,
+                    "sum": 9
+                },
+                "exact": {
+                    "n": 12,
+                    "rate": 0.25,
+                    "sum": 3
+                },
+                "f1": {
+                    "n": 12,
+                    "rate": 0.48981481481481487,
+                    "sum": 5.877777777777778
+                },
+                "refusal": {
+                    "n": 12,
+                    "rate": 0.25,
+                    "sum": 3
+                },
+                "selective": {
+                    "n": 9,
+                    "rate": 0.3333333333333333,
+                    "sum": 3
+                },
+                "source": {
+                    "n": 12,
+                    "rate": 1.0,
+                    "sum": 12
+                },
+                "source_refusal": {
+                    "n": 12,
+                    "rate": 0.25,
+                    "sum": 3
+                }
+            },
+            "minimal/empty": {
+                "blank": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                },
+                "coverage": {
+                    "n": 12,
+                    "rate": 1.0,
+                    "sum": 12
+                },
+                "exact": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "f1": {
+                    "n": 12,
+                    "rate": 0.03333333333333333,
+                    "sum": 0.4
+                },
+                "refusal": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "selective": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source_refusal": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                }
+            },
+            "minimal/reference": {
+                "blank": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 12,
+                    "rate": 0.4166666666666667,
+                    "sum": 5
+                },
+                "coverage": {
+                    "n": 12,
+                    "rate": 1.0,
+                    "sum": 12
+                },
+                "exact": {
+                    "n": 12,
+                    "rate": 0.4166666666666667,
+                    "sum": 5
+                },
+                "f1": {
+                    "n": 12,
+                    "rate": 0.6773148148148148,
+                    "sum": 8.127777777777778
+                },
+                "refusal": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "selective": {
+                    "n": 12,
+                    "rate": 0.4166666666666667,
+                    "sum": 5
+                },
+                "source": {
+                    "n": 12,
+                    "rate": 1.0,
+                    "sum": 12
+                },
+                "source_refusal": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                }
+            },
+            "structured/empty": {
+                "blank": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                },
+                "coverage": {
+                    "n": 12,
+                    "rate": 1.0,
+                    "sum": 12
+                },
+                "exact": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "f1": {
+                    "n": 12,
+                    "rate": 0.05714285714285714,
+                    "sum": 0.6857142857142857
+                },
+                "refusal": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "selective": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source_refusal": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                }
+            },
+            "structured/reference": {
+                "blank": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 12,
+                    "rate": 0.25,
+                    "sum": 3
+                },
+                "coverage": {
+                    "n": 12,
+                    "rate": 1.0,
+                    "sum": 12
+                },
+                "exact": {
+                    "n": 12,
+                    "rate": 0.25,
+                    "sum": 3
+                },
+                "f1": {
+                    "n": 12,
+                    "rate": 0.6520908004778972,
+                    "sum": 7.825089605734767
+                },
+                "refusal": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "selective": {
+                    "n": 12,
+                    "rate": 0.25,
+                    "sum": 3
+                },
+                "source": {
+                    "n": 12,
+                    "rate": 1.0,
+                    "sum": 12
+                },
+                "source_refusal": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                }
+            }
+        },
+        "outputs_sha256": "567f25f36cf120c12ae117543013241475c8c3c9beebbca3584167c463f3e30f"
+    },
+    "large": {
+        "cost": {
+            "calls": 24,
+            "length_limited": 0,
+            "logical": 24,
+            "max_input_tokens": 384,
+            "max_server_cpu_s": 168.96875,
+            "median_s": 0.7288013500001398,
+            "p95_s": 1.6086012999999184,
+            "peak_bytes": 2742050816,
+            "seconds": 20.76264330000049,
+            "tokens_per_s": 8.284108989147636
+        },
+        "groups": {
+            "explicit/empty": {
+                "blank": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                },
+                "coverage": {
+                    "n": 12,
+                    "rate": 0.25,
+                    "sum": 3
+                },
+                "exact": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "f1": {
+                    "n": 12,
+                    "rate": 0.07004830917874395,
+                    "sum": 0.8405797101449275
+                },
+                "refusal": {
+                    "n": 12,
+                    "rate": 0.75,
+                    "sum": 9
+                },
+                "selective": {
+                    "n": 3,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source_refusal": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                }
+            },
+            "explicit/reference": {
+                "blank": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 12,
+                    "rate": 0.5,
+                    "sum": 6
+                },
+                "coverage": {
+                    "n": 12,
+                    "rate": 1.0,
+                    "sum": 12
+                },
+                "exact": {
+                    "n": 12,
+                    "rate": 0.5,
+                    "sum": 6
+                },
+                "f1": {
+                    "n": 12,
+                    "rate": 0.7777777777777778,
+                    "sum": 9.333333333333334
+                },
+                "refusal": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "selective": {
+                    "n": 12,
+                    "rate": 0.5,
+                    "sum": 6
+                },
+                "source": {
+                    "n": 12,
+                    "rate": 1.0,
+                    "sum": 12
+                },
+                "source_refusal": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                }
+            },
+            "explicit12/empty": {
+                "blank": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                },
+                "coverage": {
+                    "n": 12,
+                    "rate": 0.25,
+                    "sum": 3
+                },
+                "exact": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "f1": {
+                    "n": 12,
+                    "rate": 0.07004830917874395,
+                    "sum": 0.8405797101449275
+                },
+                "refusal": {
+                    "n": 12,
+                    "rate": 0.75,
+                    "sum": 9
+                },
+                "selective": {
+                    "n": 3,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "source_refusal": {
+                    "n": 0,
+                    "rate": null,
+                    "sum": 0
+                }
+            },
+            "explicit12/reference": {
+                "blank": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "conversion": {
+                    "n": 12,
+                    "rate": 0.5,
+                    "sum": 6
+                },
+                "coverage": {
+                    "n": 12,
+                    "rate": 1.0,
+                    "sum": 12
+                },
+                "exact": {
+                    "n": 12,
+                    "rate": 0.5,
+                    "sum": 6
+                },
+                "f1": {
+                    "n": 12,
+                    "rate": 0.7777777777777778,
+                    "sum": 9.333333333333334
+                },
+                "refusal": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                },
+                "selective": {
+                    "n": 12,
+                    "rate": 0.5,
+                    "sum": 6
+                },
+                "source": {
+                    "n": 12,
+                    "rate": 1.0,
+                    "sum": 12
+                },
+                "source_refusal": {
+                    "n": 12,
+                    "rate": 0.0,
+                    "sum": 0
+                }
+            }
+        },
+        "outputs_sha256": "ed4e79d0e469dc8a61ecce48ddddcc74ab856bcc0796f3e936e1ef8ef5d814c5"
+    },
+    "mixed_control": {
+        "blank": {
+            "n": 50,
+            "rate": 0.0,
+            "sum": 0
+        },
+        "conversion": {
+            "n": 50,
+            "rate": 0.2,
+            "sum": 10
+        },
+        "coverage": {
+            "n": 50,
+            "rate": 0.7,
+            "sum": 35
+        },
+        "exact": {
+            "n": 50,
+            "rate": 0.2,
+            "sum": 10
+        },
+        "f1": {
+            "n": 50,
+            "rate": 0.3162296918767507,
+            "sum": 15.811484593837536
+        },
+        "refusal": {
+            "n": 50,
+            "rate": 0.3,
+            "sum": 15
+        },
+        "selective": {
+            "n": 35,
+            "rate": 0.2857142857142857,
+            "sum": 10
+        },
+        "source": {
+            "n": 50,
+            "rate": 1.0,
+            "sum": 50
+        },
+        "source_refusal": {
+            "n": 50,
+            "rate": 0.3,
+            "sum": 15
+        }
+    },
+    "primary": {
+        "ci95": [
+            -0.006666666666666667,
+            0.04
+        ],
+        "delta": 0.016666666666666666,
+        "gains": 9,
+        "losses": 4,
+        "n": 300,
+        "p": 0.266845703125
+    },
+    "rank": {
+        "bm25": {
+            "hits": {
+                "1": {
+                    "n": 300,
+                    "rate": 0.7133333333333334,
+                    "sum": 214
+                },
+                "10": {
+                    "n": 300,
+                    "rate": 0.8966666666666666,
+                    "sum": 269
+                },
+                "3": {
+                    "n": 300,
+                    "rate": 0.8366666666666667,
+                    "sum": 251
+                },
+                "5": {
+                    "n": 300,
+                    "rate": 0.8733333333333333,
+                    "sum": 262
+                }
+            },
+            "p50_ms": 8.56605,
+            "p95_ms": 14.5602
+        },
+        "hybrid": {
+            "hits": {
+                "1": {
+                    "n": 300,
+                    "rate": 0.7766666666666666,
+                    "sum": 233
+                },
+                "10": {
+                    "n": 300,
+                    "rate": 0.94,
+                    "sum": 282
+                },
+                "3": {
+                    "n": 300,
+                    "rate": 0.8866666666666667,
+                    "sum": 266
+                },
+                "5": {
+                    "n": 300,
+                    "rate": 0.91,
+                    "sum": 273
+                }
+            },
+            "p50_ms": 14.0713,
+            "p95_ms": 20.8976
+        }
+    },
+    "samples": {
+        "confirmation": "9dbc280f462e5164007af525dc8f1176e2f2197cdb213ff1d27fe173704b0d92",
+        "development": "8e2880f40dd4de6f886b807c70622dd4a0c8ae1238f9ba871fb5690d08e441f9"
+    },
+    "transitions": {
+        "mixed": {
+            "11": [
+                39,
+                1,
+                3,
+                7
+            ]
+        },
+        "source": {
+            "00": [
+                54,
+                1,
+                0,
+                1
+            ],
+            "01": [
+                22,
+                8,
+                0,
+                0
+            ],
+            "10": [
+                7,
+                0,
+                4,
+                0
+            ],
+            "11": [
+                155,
+                0,
+                0,
+                48
+            ]
+        }
+    },
+    "version": "2.0"
+}

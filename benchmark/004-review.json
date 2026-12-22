@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "reviewer": "assistant",
+  "sample_sha256": "9dbc280f462e5164007af525dc8f1176e2f2197cdb213ff1d27fe173704b0d92",
+  "assessments": {
+    "572852394b864d1900164943": {
+      "status": "defect",
+      "rationale": "Reference defect. Question asks who passed a judgment. Label names a later statute."
+    },
+    "56cca2066d243a140015f042": {
+      "status": "ambiguous",
+      "rationale": "Ambiguous. Offering additional games need not be the first sale."
+    },
+    "573171d105b4da19006bd19c": {
+      "status": "clear",
+      "rationale": "Clear explicit seminar year."
+    },
+    "572843933acd2414000df804": {
+      "status": "clear",
+      "rationale": "Clear explicit aircraft count."
+    },
+    "572e89d0c246551400ce4304": {
+      "status": "clear",
+      "rationale": "Clear equation, a typo in the surname."
+    },
+    "5733d4364776f419006612f2": {
+      "status": "ambiguous",
+      "rationale": "Ambiguous. Commercial availability and antibacterial terminology differ from the question."
+    },
+    "5728fab36aef05140015492e": {
+      "status": "clear",
+      "rationale": "Clear approximate count in a quoted description."
+    },
+    "5727c607ff5b5019007d94dd": {
+      "status": "clear",
+      "rationale": "Clear named organization with another acceptable abbreviation."
+    },
+    "56f89a0c9e9bad19000a01af": {
+      "status": "clear",
+      "rationale": "Clear battle date despite a typo."
+    },
+    "572912746aef051400154a28": {
+      "status": "clear",
+      "rationale": "Clear example in the given country, other examples possible."
+    },
+    "5726aba15951b619008f7990": {
+      "status": "clear",
+      "rationale": "Clear publication date, label is only the year."
+    },
+    "573112da05b4da19006bcd46": {
+      "status": "clear",
+      "rationale": "Clear location as of the source date."
+    }
+  }
+}

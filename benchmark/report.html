@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>RAG Triage · Source recovery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182733;background:#f8f9f8;font:15px/1.52 system-ui,sans-serif}
+main,header{max-width:1180px;margin:auto;padding:20px 4%}header{display:flex;justify-content:space-between;border-bottom:1px solid #ccd5d5;letter-spacing:1px;font:600 13px monospace}
+h1,h2,h3{line-height:1.2;letter-spacing:-.03em}h1{font-size:clamp(28px,4vw,44px);margin:14px 0}
+h2{font-size:23px;margin-top:30px}h3{font-size:19px;margin:12px 0}p{margin:8px 0 16px}
+small,.meta,footer{font-size:13px;color:#516471}#lead{font-size:18px;max-width:850px}
+table{width:100%;border-collapse:collapse;font:14px/1.5 ui-monospace,monospace;white-space:nowrap}
+td,th{padding:10px 12px;border-bottom:1px solid #d6dfde;text-align:right}td:first-child,th:first-child{text-align:left}
+th{color:#53606b;font-size:12px}td:nth-child(4){color:#006454;font-weight:bold;background:#e2f2eb}
+.scroll{overflow:auto}select,input,button{padding:9px;font:inherit;color:inherit;background:white;border:1px solid #adbdbb;border-radius:4px;max-width:100%}
+button,select,summary{cursor:pointer}button:hover,button[aria-current=true]{background:#e2f2eb}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+#search{flex:1;min-width:150px}.columns{display:grid;grid-template-columns:30% minmax(0,1fr);background:white;border:1px solid #d6dfde}
+#list{max-height:610px;overflow:auto;border-right:1px solid #d6dfde}#list button{display:block;width:100%;border:0;border-bottom:1px solid #d6dfde;text-align:left;padding:13px;border-radius:0;font-size:14px}
+article{padding:20px;overflow-wrap:anywhere}summary{font-weight:550;padding:9px 0}details{border-top:1px solid #e1e6e5}details p{white-space:pre-wrap}
+.good{color:#006454}.bad{color:#a03922}footer{margin:26px 0}a{color:#006454}
+@media(max-width:720px){.columns{display:block}#list{max-height:175px;border-bottom:1px solid #adbdbb}header{font-size:11px}}
+</style>
+<header><span>RAG TRIAGE / 001</span><span id="tag"></span></header>
+<main><h1>Did retrieval find the source?</h1>
+<p id="lead"></p><p class="meta" id="sample"></p>
+<div class="scroll"><table><thead><tr><th>Retriever</th><th>Hit@1</th><th>Hit@3</th><th>Hit@5</th><th>Hit@10</th><th>MRR@100</th><th>nDCG@10</th><th>p50 ms</th><th>p95 ms</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p class="meta">One annotated source per question, so hit rate equals recall here. Unjudged passages may also answer the question. No generation was evaluated.</p>
+<details><summary>Index and CPU measurements</summary><div class="scroll"><table><thead><tr><th>Method</th><th>Build s</th><th>Index MiB</th><th>Peak MiB</th><th>Queries/s</th></tr></thead><tbody id="cost"></tbody></table></div>
+<p class="meta">Serial warm queries, single pass. Peak process working set includes setup. Hybrid build sums component times and reuses the dense index. Index size excludes weights.</p></details>
+<h2>Inspect top-five changes</h2>
+<div class="controls"><select id="pair" aria-label="Comparison"></select>
+<select id="filter" aria-label="Outcome"><option value="regression">Regressions</option><option value="fix">Fixes</option><option value="both_miss">Both missed</option><option value="both_hit">Both found</option><option value="all">All cases</option></select>
+<input type="search" placeholder="Search question, article or ID" id="search" aria-label="Search cases"></div>
+<p id="delta"></p>
+<div class="columns"><div id="list"></div><article id="detail"></article></div>
+<footer>Source questions, answers and Wikipedia passages selected and reorganized from <a href="https://rajpurkar.github.io/SQuAD-explorer/">SQuAD 2.0</a>, Rajpurkar, Jia and Liang et al. · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source ranks beyond 100 are unobserved. Intervals resample articles. Keep this data-bearing report local.</footer>
+</main>
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), d=JSON.parse($('data').textContent);
+const names={overlap:'Overlap',bm25:'BM25',dense:'BGE small',hybrid:'Hybrid RRF'};
+const add=(parent,tag,text,cls='')=>{let e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e};
+const pct=x=>(100*x).toFixed(1)+'%', points=x=>(x>=0?'+':'')+(100*x).toFixed(1);
+const n=d.cases.length, first=d.contrasts.bm25;
+$('tag').textContent='EN / '+d.split.toUpperCase();
+$('sample').textContent='SQuAD 2.0   ·   '+n.toLocaleString('en')+' questions   /   '+first.groups+' articles   /   '+d.runs.bm25.documents.toLocaleString('en')+' passages';
+$('lead').textContent='BM25 found the annotated paragraph in the first five results for '+(first.both_hit+first.fix)+' of '+n+' questions. Against token overlap it gained '+first.fix+' cases and lost '+first.regression+'.';
+for(const m of d.methods){
+ let r=d.runs[m],s=r.metrics;
+ function row(id,values){const tr=add($(id),'tr','');for(const v of values)add(tr,'td',v)}
+ row('metrics',[names[m],...[1,3,5,10].map(k=>pct(s['hit'+k])),s.mrr100.toFixed(3),s.ndcg10.toFixed(3),r.p50_ms.toFixed(2),r.p95_ms.toFixed(2)]);
+ row('cost',[names[m],r.build_s.toFixed(2),...( [r.index_bytes,r.peak_bytes].map(v=>(v/1048576).toFixed(1))),r.qps.toFixed(1)]);
+ if(d.contrasts[m])add($('pair'),'option',names[d.contrasts[m].base]+' → '+names[m]).value=m;
+}
+const hit=(c,m)=>(c.ranks[m]??101)<=5, rank=(c,m)=>c.ranks[m]??'>100';
+function detail(c,btn,a,b){
+ for(const el of $('list').children)el.setAttribute('aria-current',el===btn?'true':'false');
+ const pane=$('detail');pane.replaceChildren();
+ add(pane,'small',c.article.replaceAll('_',' ')+'  /  '+c.id);
+ add(pane,'h3',c.question);add(pane,'p','Reference spans · '+c.answers.join('  /  '));
+ add(pane,'p',d.methods.map(m=>names[m]+' #'+rank(c,m)).join('   ·   '),'meta');
+ function passage(title,key,open){
+  let box=add(pane,'details','');box.open=open;
+  add(box,'summary',title+(key===c.source?'  ·  annotated source':''),key===c.source?'good':'');
+  add(box,'small',key);add(box,'p',d.docs[key]);
+ }
+ passage('Reference',c.source,true);
+ const controls=add(pane,'div','','controls');
+ const select=add(controls,'select','');select.setAttribute('aria-label','View ranked passages');
+ for(const m of [b,a,...d.methods.filter(m=>m!==a&&m!==b)])add(select,'option',names[m]+' · top 10').value=m;
+ function show(){while(controls.nextSibling)controls.nextSibling.remove();
+ c.top[select.value].forEach((key,i)=>passage('#'+(i+1)+'   '+d.docs[key].slice(0,65)+'…',key,false))}
+ select.onchange=show;show()
+}
+function render(){
+ let b=$('pair').value,x=d.contrasts[b],a=x.base,term=$('search').value.toLowerCase(),filter=$('filter').value;
+ let list=$('list');list.replaceChildren();$('detail').replaceChildren();list.scrollTop=0;
+ for(const c of d.cases){
+ let category=hit(c,a)?(hit(c,b)?'both_hit':'regression'):(hit(c,b)?'fix':'both_miss');
+ if((filter!=='all'&&filter!==category)||![c.question,c.article,c.id].join(' ').toLowerCase().includes(term))continue;
+ let btn=add(list,'button',c.question);add(btn,'br','');add(btn,'small','#'+rank(c,a)+' → #'+rank(c,b),hit(c,b)?'good':'bad');btn.onclick=()=>detail(c,btn,a,b)
+ }
+ $('delta').textContent=list.children.length+' shown   ·   Overall '+points(x.delta)+' pp'+(x.ci95?' (95% CI '+x.ci95.map(points).join(' to ')+')':'')+'   ·   '+x.fix+' fixes, '+x.regression+' regressions';
+ if(list.firstChild)list.firstChild.click();else add($('detail'),'p','No matching cases. Change the outcome or clear the search.');
+}
+for(let id of ['search','pair','filter'])$(id).oninput=render;
+if(!first.regression)$('filter').value='all';render()
+</script></html>

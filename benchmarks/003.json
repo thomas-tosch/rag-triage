@@ -1,0 +1,274 @@
+{
+  "conservative": {
+    "exe_sha256": "9e5a3ad06f4858e07951362772338c3ac3af5b3f912e9bf09de4caa3058ffa04",
+    "flags": [
+      "--offline",
+      "-ngl",
+      "0",
+      "-t",
+      "8",
+      "-tb",
+      "8",
+      "-c",
+      "4096",
+      "-n",
+      "48",
+      "--temp",
+      "0",
+      "-s",
+      "17",
+      "--no-conversation",
+      "--no-display-prompt",
+      "--no-escape",
+      "--no-context-shift",
+      "--simple-io",
+      "--no-warmup",
+      "--perf",
+      "--verbose-prompt"
+    ],
+    "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "summary": {
+      "bm25": {
+        "counts": {
+          "abstain": 6,
+          "match": 0,
+          "mismatch": 2
+        },
+        "length_limited": 0,
+        "max_peak_bytes": 1208320000,
+        "median_s": 0.9919319000000542,
+        "n": 8,
+        "tolerant_abstain": 8
+      },
+      "empty": {
+        "counts": {
+          "abstain": 8,
+          "match": 0,
+          "mismatch": 0
+        },
+        "length_limited": 0,
+        "max_peak_bytes": 1193328640,
+        "median_s": 0.6484278999996604,
+        "n": 8,
+        "tolerant_abstain": 8
+      },
+      "gold": {
+        "counts": {
+          "abstain": 7,
+          "match": 0,
+          "mismatch": 1
+        },
+        "length_limited": 0,
+        "max_peak_bytes": 1208639488,
+        "median_s": 0.8343867999974464,
+        "n": 8,
+        "tolerant_abstain": 8
+      }
+    },
+    "traces_sha256": "6395fb3fea0d03c6f11bf42bc1d1f323288e017dbc3507977d36ca0365fb1bee"
+  },
+  "explicit": {
+    "exe_sha256": "9e5a3ad06f4858e07951362772338c3ac3af5b3f912e9bf09de4caa3058ffa04",
+    "flags": [
+      "--offline",
+      "-ngl",
+      "0",
+      "-t",
+      "8",
+      "-tb",
+      "8",
+      "-c",
+      "4096",
+      "-n",
+      "48",
+      "--temp",
+      "0",
+      "-s",
+      "17",
+      "--no-conversation",
+      "--no-display-prompt",
+      "--no-escape",
+      "--no-context-shift",
+      "--simple-io",
+      "--no-warmup",
+      "--perf",
+      "--verbose-prompt"
+    ],
+    "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "summary": {
+      "bm25": {
+        "counts": {
+          "abstain": 5,
+          "match": 0,
+          "mismatch": 3
+        },
+        "length_limited": 0,
+        "max_peak_bytes": 1208590336,
+        "median_s": 1.0125498500055983,
+        "n": 8,
+        "tolerant_abstain": 6
+      },
+      "empty": {
+        "counts": {
+          "abstain": 6,
+          "match": 0,
+          "mismatch": 2
+        },
+        "length_limited": 0,
+        "max_peak_bytes": 1193500672,
+        "median_s": 0.6533228000007512,
+        "n": 8,
+        "tolerant_abstain": 6
+      },
+      "gold": {
+        "counts": {
+          "abstain": 3,
+          "match": 1,
+          "mismatch": 4
+        },
+        "length_limited": 0,
+        "max_peak_bytes": 1208532992,
+        "median_s": 0.8457584499992663,
+        "n": 8,
+        "tolerant_abstain": 3
+      }
+    },
+    "traces_sha256": "2369c2c860e46447c081b988270870214ffe58cf976ad408d6b75ef378720dd7"
+  },
+  "minimal": {
+    "exe_sha256": "9e5a3ad06f4858e07951362772338c3ac3af5b3f912e9bf09de4caa3058ffa04",
+    "flags": [
+      "--offline",
+      "-ngl",
+      "0",
+      "-t",
+      "8",
+      "-tb",
+      "8",
+      "-c",
+      "4096",
+      "-n",
+      "48",
+      "--temp",
+      "0",
+      "-s",
+      "17",
+      "--no-conversation",
+      "--no-display-prompt",
+      "--no-escape",
+      "--no-context-shift",
+      "--simple-io",
+      "--no-warmup",
+      "--perf",
+      "--verbose-prompt"
+    ],
+    "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "summary": {
+      "bm25": {
+        "counts": {
+          "abstain": 0,
+          "match": 0,
+          "mismatch": 8
+        },
+        "length_limited": 0,
+        "max_peak_bytes": 1207283712,
+        "median_s": 1.098640800002613,
+        "n": 8,
+        "tolerant_abstain": 0
+      },
+      "empty": {
+        "counts": {
+          "abstain": 0,
+          "match": 0,
+          "mismatch": 8
+        },
+        "length_limited": 0,
+        "max_peak_bytes": 1191182336,
+        "median_s": 0.7804548999993131,
+        "n": 8,
+        "tolerant_abstain": 0
+      },
+      "gold": {
+        "counts": {
+          "abstain": 0,
+          "match": 0,
+          "mismatch": 8
+        },
+        "length_limited": 0,
+        "max_peak_bytes": 1207250944,
+        "median_s": 0.9297526499976811,
+        "n": 8,
+        "tolerant_abstain": 0
+      }
+    },
+    "traces_sha256": "651829f044dc51bb1714041fabe9250d4d0c749c817e9e237a3b6eb503f3f9e6"
+  },
+  "structured": {
+    "exe_sha256": "9e5a3ad06f4858e07951362772338c3ac3af5b3f912e9bf09de4caa3058ffa04",
+    "flags": [
+      "--offline",
+      "-ngl",
+      "0",
+      "-t",
+      "8",
+      "-tb",
+      "8",
+      "-c",
+      "4096",
+      "-n",
+      "48",
+      "--temp",
+      "0",
+      "-s",
+      "17",
+      "--no-conversation",
+      "--no-display-prompt",
+      "--no-escape",
+      "--no-context-shift",
+      "--simple-io",
+      "--no-warmup",
+      "--perf",
+      "--verbose-prompt"
+    ],
+    "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "summary": {
+      "bm25": {
+        "counts": {
+          "abstain": 0,
+          "match": 0,
+          "mismatch": 8
+        },
+        "length_limited": 0,
+        "max_peak_bytes": 1208328192,
+        "median_s": 1.1352842499982216,
+        "n": 8,
+        "tolerant_abstain": 0
+      },
+      "empty": {
+        "counts": {
+          "abstain": 1,
+          "match": 0,
+          "mismatch": 7
+        },
+        "length_limited": 0,
+        "max_peak_bytes": 1193332736,
+        "median_s": 0.7520909999984724,
+        "n": 8,
+        "tolerant_abstain": 1
+      },
+      "gold": {
+        "counts": {
+          "abstain": 0,
+          "match": 0,
+          "mismatch": 8
+        },
+        "length_limited": 0,
+        "max_peak_bytes": 1208340480,
+        "median_s": 0.9714748000005784,
+        "n": 8,
+        "tolerant_abstain": 0
+      }
+    },
+    "traces_sha256": "d21bc8515815a9e4b87fdbad11fc75b616d3ab8f9d1160bb227f22cacbd8ee5f"
+  }
+}

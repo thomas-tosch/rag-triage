@@ -1,0 +1,4 @@
+en|The ferry to Elm leaves at 08:15.|The ferry to Oak leaves at 09:30.|When does the ferry to Elm leave?|When does the ferry to Oak leave?|When does the ferry to Pine leave?
+fr|Le ferry vers Orme part à 08:15.|Le ferry vers Chêne part à 09:30.|Quand part le ferry vers Orme ?|Quand part le ferry vers Chêne ?|Quand part le ferry vers Pin ?
+de|Die Fähre nach Ulme fährt um 08:15 ab.|Die Fähre nach Eiche fährt um 09:30 ab.|Wann fährt die Fähre nach Ulme ab?|Wann fährt die Fähre nach Eiche ab?|Wann fährt die Fähre nach Kiefer ab?
+es|El ferry a Olmo sale a las 08:15.|El ferry a Roble sale a las 09:30.|¿Cuándo sale el ferry a Olmo?|¿Cuándo sale el ferry a Roble?|¿Cuándo sale el ferry a Pino?

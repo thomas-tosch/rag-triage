@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-triage"
+version = "0.2.0rc3"
+authors = [{name = "Thomas Tosch"}]
+readme = "README.md"
+description = "Replay RAG traces and benchmark source paragraph recovery"
+requires-python = ">=3.12"
+dependencies = []
+license = "MIT"
+
+[project.optional-dependencies]
+dense = ["numpy==2.2.6", "onnxruntime==1.22.1", "tokenizers==0.21.4"]
+
+[project.scripts]
+rag-triage = "rag_triage:main"
+rag-benchmark = "benchmark.__main__:main"
+
+[tool.setuptools]
+py-modules = ["rag_triage"]
+packages = ["benchmark"]
+
+[tool.setuptools.package-data]
+benchmark = ["report.html", "004-review.json"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["runs","data"]
+
+[tool.mypy]
+python_version = "3.12"
+follow_imports = "silent"
+ignore_missing_imports = true
+
+[tool.ruff.format]
+# The frozen encoder cache validates the original adapter byte for byte.
+exclude = ["benchmark/dense.py"]

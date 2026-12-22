@@ -1,0 +1,280 @@
+{
+  "contrasts": {
+    "bm25": {
+      "base": "overlap",
+      "both_hit": 733,
+      "both_miss": 142,
+      "ci95": [
+        0.22651006711409397,
+        0.2969396195202647
+      ],
+      "delta": 0.2599667774086379,
+      "fix": 321,
+      "groups": 35,
+      "p": 9.99990000099999e-06,
+      "regression": 8
+    },
+    "dense": {
+      "base": "bm25",
+      "both_hit": 894,
+      "both_miss": 60,
+      "ci95": [
+        -0.084,
+        -0.031746031746031744
+      ],
+      "delta": -0.05813953488372093,
+      "fix": 90,
+      "groups": 35,
+      "p": null,
+      "regression": 160
+    },
+    "hybrid": {
+      "base": "bm25",
+      "both_hit": 1010,
+      "both_miss": 82,
+      "ci95": [
+        0.0032025620496397116,
+        0.03858784893267652
+      ],
+      "delta": 0.019933554817275746,
+      "fix": 68,
+      "groups": 35,
+      "p": null,
+      "regression": 44
+    }
+  },
+  "methods": [
+    "overlap",
+    "bm25",
+    "dense",
+    "hybrid"
+  ],
+  "runs": {
+    "bm25": {
+      "build_s": 1.527060700005677,
+      "code": {
+        "__init__.py": "fdc4955a9a9b5d1c5d7439cb6639f92702f649065da5be980fb8cf28d59de138",
+        "dataset.py": "234406dea9756aaa080039a6d796d0e3833daf9bcb1eba4c0b5a40d0a6ea36eb",
+        "dense.py": "36536f8a78ba835947d60be64d05645112574643b37068fdf59cb3fe6c35b508",
+        "metrics.py": "bfcf05db1e477c293f8c1027dea31bf24b97786a97ed8a6987785356710d1a2a",
+        "retrieval.py": "350257ea4cbaa0358a23670124585626ed57d2fcde94ea06307a6eb49a6bce6c",
+        "runner.py": "fc56c0ef233ff8127e3a5faacad2b2511f8100def72934271110f36e129a529a"
+      },
+      "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+      "documents": 20233,
+      "index_bytes": 24814339,
+      "inputs": {
+        "corpus": "ab3cd5fbbd183fdf27380392900a7ebd64a47662816f6cdd5e54baaae10ce0b0",
+        "evaluation": "14a0a0940e5d79e21ef785d8cc31d6cbe020c4cfb7e64eabe442e5fd7c4b3cdb",
+        "smoke": "7f511a91fcbe5080916bdcac4d542f34120dd531c9549253ee40c46405b9e673"
+      },
+      "method": "bm25",
+      "metrics": {
+        "hit1": 0.7250830564784053,
+        "hit10": 0.909468438538206,
+        "hit3": 0.8446843853820598,
+        "hit5": 0.8754152823920266,
+        "mrr100": 0.7932819509098397,
+        "ndcg1": 0.7250830564784053,
+        "ndcg10": 0.8196367408937402,
+        "ndcg3": 0.7959757764653561,
+        "ndcg5": 0.8085192825972309,
+        "recall1": 0.7250830564784053,
+        "recall10": 0.909468438538206,
+        "recall3": 0.8446843853820598,
+        "recall5": 0.8754152823920266
+      },
+      "model": {},
+      "n": 1204,
+      "p50_ms": 9.4072,
+      "p95_ms": 16.2299,
+      "peak_bytes": 355241984,
+      "python": "3.12.10",
+      "qps": 102.22362275000309,
+      "rankings_sha256": "c738f9ed5d5eed23bb3af4a44f69ae62ed4f248862ffbae5056ca0376dccf304",
+      "split": "evaluation",
+      "system": "Windows-11-10.0.26100-SP0",
+      "threads": 16
+    },
+    "dense": {
+      "build_s": 384.13030009999784,
+      "code": {
+        "__init__.py": "fdc4955a9a9b5d1c5d7439cb6639f92702f649065da5be980fb8cf28d59de138",
+        "__main__.py": "9118b4c3dbe262ad7499a838ea826b8d5ecabc53f1171884abb68718378ecb74",
+        "audit.py": "32e244a14b10ff41356a518015cacd7cddbc422199c31ee922e7dde64c249045",
+        "dataset.py": "234406dea9756aaa080039a6d796d0e3833daf9bcb1eba4c0b5a40d0a6ea36eb",
+        "dense.py": "36536f8a78ba835947d60be64d05645112574643b37068fdf59cb3fe6c35b508",
+        "metrics.py": "bfcf05db1e477c293f8c1027dea31bf24b97786a97ed8a6987785356710d1a2a",
+        "report.py": "b881c6e919f03aaeb4a9bd63498fe10bea3092a6b378db4aab1eb28b212b1e3f",
+        "retrieval.py": "350257ea4cbaa0358a23670124585626ed57d2fcde94ea06307a6eb49a6bce6c",
+        "runner.py": "d47937f724d5a8cf12dbe4b41de457966fff9fc056c87ee33da74a0a96896c00"
+      },
+      "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+      "documents": 20233,
+      "index_bytes": 32433863,
+      "inputs": {
+        "corpus": "ab3cd5fbbd183fdf27380392900a7ebd64a47662816f6cdd5e54baaae10ce0b0",
+        "evaluation": "14a0a0940e5d79e21ef785d8cc31d6cbe020c4cfb7e64eabe442e5fd7c4b3cdb",
+        "smoke": "7f511a91fcbe5080916bdcac4d542f34120dd531c9549253ee40c46405b9e673"
+      },
+      "method": "dense",
+      "metrics": {
+        "hit1": 0.6196013289036545,
+        "hit10": 0.8737541528239202,
+        "hit3": 0.7691029900332226,
+        "hit5": 0.8172757475083057,
+        "mrr100": 0.7098093358118053,
+        "ndcg1": 0.6196013289036545,
+        "ndcg10": 0.7462020542908316,
+        "ndcg3": 0.7079453647810898,
+        "ndcg5": 0.727818679023718,
+        "recall1": 0.6196013289036545,
+        "recall10": 0.8737541528239202,
+        "recall3": 0.7691029900332226,
+        "recall5": 0.8172757475083057
+      },
+      "model": {
+        "adapter": "36536f8a78ba835947d60be64d05645112574643b37068fdf59cb3fe6c35b508",
+        "corpus": "ab3cd5fbbd183fdf27380392900a7ebd64a47662816f6cdd5e54baaae10ce0b0",
+        "files": {
+          "bge/model.onnx": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+          "bge/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+        },
+        "model": "BAAI/bge-small-en-v1.5",
+        "numpy": "2.2.6",
+        "precision": "fp32",
+        "prefix": "Represent this sentence for searching relevant passages: ",
+        "reused": false,
+        "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+        "runtime": "1.22.1",
+        "threads": 8,
+        "tokenizer": "0.21.4",
+        "truncated": 27,
+        "vectors": "2dead24e1ef84c7400391e85bf25a2fdb56f11207c553bc5a5dfebde5bb5dc2f"
+      },
+      "n": 1204,
+      "p50_ms": 6.1483,
+      "p95_ms": 7.4822,
+      "peak_bytes": 1215832064,
+      "python": "3.12.10",
+      "qps": 159.47001702753028,
+      "rankings_sha256": "f909a4fb058ce61e31842464a08cbab2572cef11142f5d80a6ef4f63094aa596",
+      "split": "evaluation",
+      "system": "Windows-11-10.0.26100-SP0",
+      "threads": 16
+    },
+    "hybrid": {
+      "build_s": 385.3822293999983,
+      "code": {
+        "__init__.py": "fdc4955a9a9b5d1c5d7439cb6639f92702f649065da5be980fb8cf28d59de138",
+        "__main__.py": "9118b4c3dbe262ad7499a838ea826b8d5ecabc53f1171884abb68718378ecb74",
+        "audit.py": "32e244a14b10ff41356a518015cacd7cddbc422199c31ee922e7dde64c249045",
+        "dataset.py": "234406dea9756aaa080039a6d796d0e3833daf9bcb1eba4c0b5a40d0a6ea36eb",
+        "dense.py": "36536f8a78ba835947d60be64d05645112574643b37068fdf59cb3fe6c35b508",
+        "metrics.py": "bfcf05db1e477c293f8c1027dea31bf24b97786a97ed8a6987785356710d1a2a",
+        "report.py": "b881c6e919f03aaeb4a9bd63498fe10bea3092a6b378db4aab1eb28b212b1e3f",
+        "retrieval.py": "350257ea4cbaa0358a23670124585626ed57d2fcde94ea06307a6eb49a6bce6c",
+        "runner.py": "d47937f724d5a8cf12dbe4b41de457966fff9fc056c87ee33da74a0a96896c00"
+      },
+      "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+      "documents": 20233,
+      "index_bytes": 57248202,
+      "inputs": {
+        "corpus": "ab3cd5fbbd183fdf27380392900a7ebd64a47662816f6cdd5e54baaae10ce0b0",
+        "evaluation": "14a0a0940e5d79e21ef785d8cc31d6cbe020c4cfb7e64eabe442e5fd7c4b3cdb",
+        "smoke": "7f511a91fcbe5080916bdcac4d542f34120dd531c9549253ee40c46405b9e673"
+      },
+      "method": "hybrid",
+      "metrics": {
+        "hit1": 0.7167774086378738,
+        "hit10": 0.9435215946843853,
+        "hit3": 0.8529900332225914,
+        "hit5": 0.8953488372093024,
+        "mrr100": 0.7966390832871595,
+        "ndcg1": 0.7167774086378738,
+        "ndcg10": 0.8306338474309964,
+        "ndcg3": 0.7973894698178718,
+        "ndcg5": 0.8150864367606959,
+        "recall1": 0.7167774086378738,
+        "recall10": 0.9435215946843853,
+        "recall3": 0.8529900332225914,
+        "recall5": 0.8953488372093024
+      },
+      "model": {
+        "adapter": "36536f8a78ba835947d60be64d05645112574643b37068fdf59cb3fe6c35b508",
+        "corpus": "ab3cd5fbbd183fdf27380392900a7ebd64a47662816f6cdd5e54baaae10ce0b0",
+        "files": {
+          "bge/model.onnx": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+          "bge/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+        },
+        "model": "BAAI/bge-small-en-v1.5",
+        "numpy": "2.2.6",
+        "precision": "fp32",
+        "prefix": "Represent this sentence for searching relevant passages: ",
+        "reused": true,
+        "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+        "runtime": "1.22.1",
+        "threads": 8,
+        "tokenizer": "0.21.4",
+        "truncated": 27,
+        "vectors": "2dead24e1ef84c7400391e85bf25a2fdb56f11207c553bc5a5dfebde5bb5dc2f"
+      },
+      "n": 1204,
+      "p50_ms": 16.6384,
+      "p95_ms": 24.0157,
+      "peak_bytes": 631279616,
+      "python": "3.12.10",
+      "qps": 59.35992381498894,
+      "rankings_sha256": "de1ba9269fc16e3bff8847a062d8d6b59b33d2319abf82365e846ecb7eefbc60",
+      "split": "evaluation",
+      "system": "Windows-11-10.0.26100-SP0",
+      "threads": 16
+    },
+    "overlap": {
+      "build_s": 1.295939299998281,
+      "code": {
+        "__init__.py": "fdc4955a9a9b5d1c5d7439cb6639f92702f649065da5be980fb8cf28d59de138",
+        "dataset.py": "fa6161bef6196f1d49693e41c18737ae0fa56aaa4e4f797cfb949843edd7c4f8",
+        "metrics.py": "8dd81ab77b3edfd698d1e8ad4f563e2c90187ee25b3985bbdb17cafdc83e3371",
+        "retrieval.py": "24724730603df64c8b726b02ca18605510c8050429ee40c35f0b88a4645d618d",
+        "runner.py": "9de972b9c96ad1092e87c1dcdc56b3162ed538bb0d2081bb48be2db27c792808"
+      },
+      "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+      "documents": 20233,
+      "index_bytes": 13653731,
+      "inputs": {
+        "corpus": "ab3cd5fbbd183fdf27380392900a7ebd64a47662816f6cdd5e54baaae10ce0b0",
+        "evaluation": "14a0a0940e5d79e21ef785d8cc31d6cbe020c4cfb7e64eabe442e5fd7c4b3cdb",
+        "smoke": "7f511a91fcbe5080916bdcac4d542f34120dd531c9549253ee40c46405b9e673"
+      },
+      "method": "overlap",
+      "metrics": {
+        "hit1": 0.47093023255813954,
+        "hit10": 0.6744186046511628,
+        "hit3": 0.5598006644518272,
+        "hit5": 0.6154485049833887,
+        "mrr100": 0.5371697523563562,
+        "ndcg1": 0.47093023255813954,
+        "ndcg10": 0.5648547818381484,
+        "ndcg3": 0.5229776434800681,
+        "ndcg5": 0.5460339023006213,
+        "recall1": 0.47093023255813954,
+        "recall10": 0.6744186046511628,
+        "recall3": 0.5598006644518272,
+        "recall5": 0.6154485049833887
+      },
+      "model": {},
+      "n": 1204,
+      "p50_ms": 9.0662,
+      "p95_ms": 15.6209,
+      "peak_bytes": 294584320,
+      "python": "3.12.10",
+      "qps": 105.5351114877651,
+      "rankings_sha256": "63c43909d4c6b16a7c03ec3e597c90ff73c522caac075fb3b639ed787ffb0f85",
+      "split": "evaluation",
+      "system": "Windows-11-10.0.26100-SP0",
+      "threads": 16
+    }
+  },
+  "split": "evaluation"
+}
