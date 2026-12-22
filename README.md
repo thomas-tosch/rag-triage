@@ -2,6 +2,8 @@
 
 RAG Triage compares two saved RAG traces. It exits 1 if any question that passed in the baseline now fails. Python 3.12+ is all you need.
 
+**[Open the interactive demo](https://thomas-tosch.github.io/rag-triage/)** to compare search results and explore six synthetic cases.
+
 In the [ferry example](examples/demo.py), **11 of 12 questions pass**, up from eight. CI still fails because the new run can’t answer [“When does the ferry to Elm leave?”](examples/routes.txt)
 
 | Trace for `en-0` | [Baseline](examples/always.jsonl) | [Candidate](examples/dropped.jsonl) |
@@ -45,6 +47,6 @@ The [study scorer](docs/generation.md#scoring-v20) accepts `Article 91.` for `Ar
 
 [![The model saw Jordan’s six-month deadline after Spain’s 15-day deadline dropped to second place](docs/generation.jpg)](benchmarks/004.md#article-91-or-article-93)
 
-Open [demo/index.html](demo/index.html) locally to explore the results and six synthetic cases. The [retrieval benchmark](benchmarks/001.md) compares four search methods on a different set of 1,204 questions.
+The [retrieval benchmark](benchmarks/001.md) compares four search methods on a different set of 1,204 questions. To use the demo offline, open `demo/index.html` in your browser.
 
 [Reproduce retrieval](docs/reproduction.md) · [Prompt pilot](benchmarks/pilot.md) · [Replay generation](docs/generation.md) · [Contributing](CONTRIBUTING.md) · [License](LICENSE) · [Data and model terms](docs/attribution.md)
